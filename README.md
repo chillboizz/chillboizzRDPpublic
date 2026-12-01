@@ -108,9 +108,19 @@ To check a download, compare its SHA-256 with the `.sha256` file next to it:
 
 ## Version history
 
-Your version is on the second line of the menu-bar menu ("Version 1.1.0"). To update, install the
+Your version is on the second line of the menu-bar menu ("Version 1.1.1"). To update, install the
 new app over the old one: your settings and password stay, and so do the macOS permissions if
 both were signed with the same certificate.
+
+### 1.1.1 (2026-12-02)
+
+Optional: nothing changes in how the server works.
+
+- The update check runs every day instead of every Friday, and only shows something when a new
+  version is out.
+- The user manual now covers installing and updating from the DMG, and the guides are on the
+  download page.
+- The license and notice files are inside the app (`Contents/Resources`).
 
 ### 1.1.0 (2026-12-01)
 
@@ -136,8 +146,7 @@ First release.
   they were, even after a crash.
 - If the server is stopped or crashes while you're connected, the Mac is locked before the black
   screen goes away.
-- Network protection: `ALLOW_FROM` (only your VPN may connect), the pf firewall script, login
-  limits and an audit log.
+- Network protection: `ALLOW_FROM` (only your VPN may connect), login limits and an audit log.
 - A weekly update check.
 
 

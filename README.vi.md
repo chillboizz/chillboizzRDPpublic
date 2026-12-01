@@ -107,9 +107,18 @@ có cập nhật hay không.
 
 ## Lịch sử phiên bản
 
-Phiên bản bạn đang dùng nằm ở dòng thứ hai của menu trên thanh menu ("Phiên bản 1.1.0"). Để cập
+Phiên bản bạn đang dùng nằm ở dòng thứ hai của menu trên thanh menu ("Phiên bản 1.1.1"). Để cập
 nhật, cài app mới đè lên app cũ: thiết lập và mật khẩu được giữ nguyên, và quyền macOS cũng vậy nếu
 hai bản được ký bằng cùng một chứng chỉ.
+
+### 1.1.1 (2026-12-02)
+
+Không bắt buộc: cách server hoạt động không thay đổi gì.
+
+- Kiểm tra cập nhật chạy mỗi ngày thay vì mỗi thứ Sáu, và chỉ hiện thông báo khi có phiên bản mới.
+- Hướng dẫn sử dụng giờ hướng dẫn cài và cập nhật bằng file DMG, và các tài liệu có ngay trên trang
+  tải về.
+- File giấy phép và thông báo bản quyền nằm bên trong app (`Contents/Resources`).
 
 ### 1.1.0 (2026-12-01)
 
@@ -133,8 +142,7 @@ Bản phát hành đầu tiên.
   khoá trước khi gỡ màn đen, tự mở khoá, cơ chế giám sát khoá Mac nếu không giữ được màn đen, và
   cửa sổ đi theo bạn rồi trở về chỗ cũ, kể cả sau khi server bị sập.
 - Nếu server bị dừng hoặc sập khi bạn đang kết nối, Mac được khoá trước khi màn đen biến mất.
-- Bảo vệ mạng: `ALLOW_FROM` (chỉ VPN của bạn được kết nối), script tường lửa pf, giới hạn đăng nhập
-  và nhật ký audit.
+- Bảo vệ mạng: `ALLOW_FROM` (chỉ VPN của bạn được kết nối), giới hạn đăng nhập và nhật ký audit.
 - Kiểm tra cập nhật hằng tuần.
 
 
