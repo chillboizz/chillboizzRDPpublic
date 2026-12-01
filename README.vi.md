@@ -107,9 +107,18 @@ có cập nhật hay không.
 
 ## Lịch sử phiên bản
 
-Phiên bản bạn đang dùng nằm ở dòng thứ hai của menu trên thanh menu ("Phiên bản 1.1.1"). Để cập
+Phiên bản bạn đang dùng nằm ở dòng thứ hai của menu trên thanh menu ("Phiên bản 1.2.0"). Để cập
 nhật, cài app mới đè lên app cũ: thiết lập và mật khẩu được giữ nguyên, và quyền macOS cũng vậy nếu
 hai bản được ký bằng cùng một chứng chỉ.
+
+### 1.2.0 (2026-12-02)
+
+Không bắt buộc.
+
+- **Cài đặt… → Nâng cao → Kiểm tra cập nhật hằng ngày**: bật sẵn; bỏ tích để tắt việc kiểm tra mỗi
+  ngày (một yêu cầu tới GitHub, không kèm dữ liệu cá nhân). Có hiệu lực ngay.
+- Tài liệu giờ ghi rõ code không có sẵn SIEM: SIEM đọc file JSON của audit log qua bộ thu log của
+  chính nó.
 
 ### 1.1.1 (2026-12-02)
 
@@ -158,7 +167,7 @@ Bản phát hành đầu tiên.
 | [Chuyển hướng ổ đĩa](docs/vi/drive-redirection.md) | Ổ đĩa của client hiện trong Finder. |
 | [Chuyển hướng camera](docs/vi/camera-extension-setup.md) | Webcam của client thành camera của Mac. |
 | [Chuyển hướng smart card](docs/vi/smart-card-redirection.md) | Thẻ thông minh của client dùng trong app macOS. |
-| [Nhật ký audit & SIEM](docs/vi/audit-log.md) | Sự kiện đăng nhập, kết nối và cách gửi tới SIEM. |
+| [Nhật ký audit & SIEM](docs/vi/audit-log.md) | Sự kiện đăng nhập, kết nối. Không có sẵn SIEM: SIEM đọc các sự kiện này từ file JSON của audit log. |
 
 ## Giấy phép
 

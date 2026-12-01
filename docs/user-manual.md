@@ -118,7 +118,7 @@ Every day at 08:00 (or the next time the controller starts, if the Mac was off t
 controller asks GitHub for the latest chillboizzRDP release and compares it with your version. It
 only sends that one request: nothing is downloaded or installed, nothing can connect in, and no
 account or token is used. When a newer release appears you get a sound, a notification and a
-dialog once; **Download** opens the release page, where you get the new DMG. When there is no new release, nothing is shown.
+dialog once; **Download** opens the release page, where you get the new DMG. When there is no new release, nothing is shown. To turn the daily check off, untick **Check for updates daily** in Advanced.
 
 The settings window has five sections. Change what you need and click **Apply**: the server
 restarts with the new settings, which drops a connected client for a moment. **Revert** undoes
@@ -202,6 +202,9 @@ clients a normal one (see [Configuration](configuration.md)).
 - **Reverse scroll direction**: if scrolling comes out backwards.
 - **App switching**: Option+Tab to switch apps (for clients that don't pass the Windows key), Option+Q
   to quit, an on-screen app switcher, and un-minimizing with Cmd+Tab.
+- **Check for updates daily** (on by default): once a day the app asks GitHub whether a newer
+  version is out, and only tells you when there is one. Untick it to stop the check; it applies at
+  once, without **Apply**.
 - **UDP multitransport**: lets mstsc on the same network use a UDP connection for sound, which
   copes better with a busy link. *Move video onto UDP* is experimental. Slow links (VPNs) stay on
   TCP automatically, and other clients ignore it.

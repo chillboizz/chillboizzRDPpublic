@@ -2,6 +2,12 @@
 
 # Hướng dẫn: chuyển tiếp luồng audit của chillboizzrdp sang SIEM (OpenSearch, hoặc Grafana + Loki nhẹ hơn)
 
+> **chillboizzRDP không có sẵn SIEM.** App không gửi gì tới SIEM hay bất kỳ máy chủ nào khác. Thứ
+> app cung cấp là **audit log**: chính các sự kiện đó, ghi vào một file JSON trên Mac khi bạn bật
+> (`AUDIT_FILE=…` hoặc `CHILLBOIZZRDP_AUDIT_JSON=1` trong `config.env`). Muốn đưa vào SIEM, hãy cài
+> bộ thu log của chính SIEM đó lên Mac (Vector, Fluent Bit, rsyslog, Splunk forwarder, Wazuh
+> agent…) và trỏ nó vào file này.
+
 Một hướng dẫn đầy đủ, chỉ cần copy-paste, dựng một SIEM mã nguồn mở thật trên máy Mac của bạn và
 phát hiện một cuộc brute-force RDP nhắm vào chillboizzrdp — từ đầu đến cuối, trong khoảng 15 phút.
 

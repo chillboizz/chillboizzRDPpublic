@@ -108,9 +108,18 @@ To check a download, compare its SHA-256 with the `.sha256` file next to it:
 
 ## Version history
 
-Your version is on the second line of the menu-bar menu ("Version 1.1.1"). To update, install the
+Your version is on the second line of the menu-bar menu ("Version 1.2.0"). To update, install the
 new app over the old one: your settings and password stay, and so do the macOS permissions if
 both were signed with the same certificate.
+
+### 1.2.0 (2026-12-02)
+
+Optional.
+
+- **Settings… → Advanced → Check for updates daily**: on by default; untick it to stop the
+  daily check (one request to GitHub with no personal data). It applies at once.
+- The guides now say plainly that there's no SIEM built in: a SIEM reads the audit log's JSON
+  file through its own collector.
 
 ### 1.1.1 (2026-12-02)
 
@@ -162,7 +171,7 @@ First release.
 | [Drive redirection](docs/drive-redirection.md) | The client's drives in Finder. |
 | [Camera redirection](docs/camera-extension-setup.md) | The client's webcam as a Mac camera. |
 | [Smart-card redirection](docs/smart-card-redirection.md) | The client's smart card in macOS apps. |
-| [Audit log & SIEM](docs/audit-log.md) | Login and connection events, and sending them to a SIEM. |
+| [Audit log & SIEM](docs/audit-log.md) | Login and connection events. There's no SIEM built in: a SIEM reads them from the audit log's JSON file. |
 
 ## License
 

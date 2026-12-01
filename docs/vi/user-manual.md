@@ -120,7 +120,7 @@ Mỗi ngày lúc 08:00 (hoặc lần tới controller khởi động, nếu lúc
 hỏi GitHub bản phát hành chillboizzRDP mới nhất và so với phiên bản của bạn. Nó chỉ gửi đúng một
 yêu cầu: không tải hay cài gì, không có gì kết nối vào được, và không dùng tài khoản hay token nào.
 Khi có bản mới, bạn nhận một tiếng báo, một thông báo và một hộp thoại, chỉ một lần; **Tải về** mở
-trang phát hành để lấy file DMG mới. Khi không có bản mới thì không hiện gì cả.
+trang phát hành để lấy file DMG mới. Khi không có bản mới thì không hiện gì cả. Muốn tắt kiểm tra hằng ngày, bỏ tích **Check for updates daily** trong Advanced.
 
 Cửa sổ thiết lập có năm mục. Đổi những gì bạn cần rồi click **Apply**: server khởi động lại với
 thiết lập mới, nên client đang kết nối sẽ bị ngắt một lúc. **Revert** huỷ các thay đổi chưa áp dụng.
@@ -202,6 +202,8 @@ client khác một desktop bình thường (xem [Cấu hình](configuration.md))
 - **Reverse scroll direction**: nếu cuộn bị ngược chiều.
 - **App switching**: Option+Tab để chuyển ứng dụng (cho client không chuyển phím Windows), Option+Q
   để thoát, bộ chuyển ứng dụng trên màn hình, và bỏ thu nhỏ khi dùng Cmd+Tab.
+- **Check for updates daily** (bật sẵn): mỗi ngày app hỏi GitHub một lần xem đã có phiên bản mới
+  chưa, và chỉ báo khi có. Bỏ tích để tắt; có hiệu lực ngay, không cần **Apply**.
 - **UDP multitransport**: cho mstsc trong cùng mạng dùng kết nối UDP cho âm thanh, chịu tải tốt
   hơn khi đường truyền bận. *Move video onto UDP* còn thử nghiệm. Đường truyền chậm (VPN) tự động
   ở lại TCP, và các client khác bỏ qua tuỳ chọn này.

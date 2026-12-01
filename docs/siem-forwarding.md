@@ -2,6 +2,12 @@
 
 # SIEM / SOC forwarding — the JSON audit stream
 
+> **chillboizzRDP has no SIEM built in.** It doesn't send anything to a SIEM or any other
+> server. What it gives you is the **audit log**: the same events, written to a JSON file on the
+> Mac when you turn it on (`AUDIT_FILE=…` or `CHILLBOIZZRDP_AUDIT_JSON=1` in `config.env`). To
+> feed a SIEM, install your SIEM's own log collector on the Mac (Vector, Fluent Bit, rsyslog,
+> the Splunk forwarder, Wazuh agent…) and point it at that file.
+
 chillboizzrdp emits its security-relevant events (connection **accept / reject / auth / fingerprint /
 disconnect**, with source IP+port, reason, and outcome) on a dedicated `chillboizzrdp::audit` tracing target. Point
 `--audit-file` at a file and those events are additionally written as **one JSON object per

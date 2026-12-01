@@ -2,6 +2,12 @@
 
 # Reading the chillboizzrdp audit log
 
+> **chillboizzRDP has no SIEM built in.** It doesn't send anything to a SIEM or any other
+> server. What it gives you is the **audit log**: the same events, written to a JSON file on the
+> Mac when you turn it on (`AUDIT_FILE=…` or `CHILLBOIZZRDP_AUDIT_JSON=1` in `config.env`). To
+> feed a SIEM, install your SIEM's own log collector on the Mac (Vector, Fluent Bit, rsyslog,
+> the Splunk forwarder, Wazuh agent…) and point it at that file.
+
 chillboizzrdp emits a security **audit event** for each connection lifecycle step — who
 connected, whether the guard let them in, whether they authenticated, and how the
 session ended. This page explains **what each event and field means and how to

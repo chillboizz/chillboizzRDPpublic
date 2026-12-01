@@ -2,6 +2,12 @@
 
 # Tutorial: forward the chillboizzrdp audit stream to a SIEM (OpenSearch, or lighter Grafana + Loki)
 
+> **chillboizzRDP has no SIEM built in.** It doesn't send anything to a SIEM or any other
+> server. What it gives you is the **audit log**: the same events, written to a JSON file on the
+> Mac when you turn it on (`AUDIT_FILE=…` or `CHILLBOIZZRDP_AUDIT_JSON=1` in `config.env`). To
+> feed a SIEM, install your SIEM's own log collector on the Mac (Vector, Fluent Bit, rsyslog,
+> the Splunk forwarder, Wazuh agent…) and point it at that file.
+
 A complete, copy-paste walkthrough that stands up a real open-source SIEM on your Mac and
 detects an RDP brute-force against chillboizzrdp — end to end, in about 15 minutes.
 

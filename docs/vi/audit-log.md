@@ -2,6 +2,12 @@
 
 # Đọc audit log của chillboizzrdp
 
+> **chillboizzRDP không có sẵn SIEM.** App không gửi gì tới SIEM hay bất kỳ máy chủ nào khác. Thứ
+> app cung cấp là **audit log**: chính các sự kiện đó, ghi vào một file JSON trên Mac khi bạn bật
+> (`AUDIT_FILE=…` hoặc `CHILLBOIZZRDP_AUDIT_JSON=1` trong `config.env`). Muốn đưa vào SIEM, hãy cài
+> bộ thu log của chính SIEM đó lên Mac (Vector, Fluent Bit, rsyslog, Splunk forwarder, Wazuh
+> agent…) và trỏ nó vào file này.
+
 chillboizzrdp ghi một **audit event** bảo mật cho mỗi bước trong vòng đời kết nối: ai
 kết nối, guard có cho vào không, client có xác thực được không, và phiên kết thúc
 ra sao. Trang này giải thích **ý nghĩa của từng event và từng trường, và cách đọc
