@@ -1,0 +1,158 @@
+[English](README.md) | **Tiếng Việt**
+
+# chillboizzRDP
+
+Server RDP cho macOS. Kết nối từ Windows App (iPhone, iPad, Mac, Windows), `mstsc` hoặc FreeRDP và
+dùng Mac như đang ngồi trước máy. Client đăng nhập bằng tài khoản Mac của bạn (NLA qua TLS).
+
+Repo này chứa file tải về và tài liệu hướng dẫn. **Tải phiên bản mới nhất.**
+
+## Tính năng
+
+- **Màn hình:** video H.264 bằng phần cứng, bitrate tự điều chỉnh; tự nhận bố cục bàn phím không
+  phải US; chuột dùng con trỏ thật; phiên tự theo kích thước màn hình của client, kể cả điện thoại.
+- **Privacy Mode:** dùng Mac từ xa mà người ngồi ở máy không nhìn thấy, cũng không tác động được vào
+  phiên (xem bên dưới).
+- **Clipboard và file:** chữ, ảnh, văn bản định dạng theo cả hai chiều; copy file và thư mục giữa Mac
+  và client.
+- **Âm thanh:** âm thanh của Mac phát ở client; micro của client thành thiết bị thu âm trên Mac
+  *(thử nghiệm)*.
+- **Thiết bị từ client:** ổ đĩa hiện trong Finder, thẻ thông minh (smart card), webcam thành camera
+  của Mac, thiết bị USB *(thử nghiệm)*.
+- **Không cần màn hình:** màn hình ảo, nên Mac không cần màn hình thật và phiên có màn hình, Dock,
+  thanh menu riêng.
+- **Tiếng Anh hoặc tiếng Việt:** biểu tượng trên thanh menu → **Language / Ngôn ngữ**.
+
+## Yêu cầu
+
+- Mac chạy **macOS 14** trở lên, Apple Silicon hoặc Intel (đã thử trên Apple Silicon), tài khoản có
+  mật khẩu.
+- Một client RDP: Windows App, `mstsc` (Remote Desktop Connection, có sẵn trong Windows) hoặc
+  FreeRDP.
+- Đường mạng tới Mac: cùng mạng LAN, hoặc qua VPN như Tailscale. **Không bao giờ mở server RDP ra IP
+  public.**
+
+## Cài đặt
+
+1. Tải `chillboizzrdp-<phiên bản>.dmg` ở bản phát hành mới nhất.
+2. Mở file, kéo **chillboizzrdp** vào **Applications**.
+3. Mở **chillboizzrdp**. Lần đầu macOS sẽ chặn vì app không được Apple ký: vào **System Settings →
+   Privacy & Security** và bấm **Open Anyway**.
+4. Một biểu tượng màn hình hiện trên thanh menu. Chọn **Start (first run sets up)**: app hỏi mật khẩu
+   Mac, lưu vào Keychain và tự khởi động server mỗi lần đăng nhập.
+5. Cấp cho `chillboizzrdp` các quyền sau trong **System Settings → Privacy & Security**:
+
+| Quyền | Để làm gì |
+|---|---|
+| Screen Recording | gửi hình ảnh màn hình |
+| Accessibility | chuyển bàn phím và chuột tới Mac |
+| Input Monitoring | chỉ cho Privacy Mode: khoá bàn phím của chính Mac, kể cả trong ô mật khẩu |
+
+Kết nối tới địa chỉ của Mac, cổng **3390**, bằng tên người dùng và mật khẩu Mac. Hướng dẫn đầy đủ,
+từng mục cài đặt kèm ảnh và cách xử lý sự cố có trong [hướng dẫn sử dụng](docs/vi/user-manual.md).
+
+## Privacy Mode
+
+Dành cho Mac bạn dùng từ xa trong khi máy đặt ở nơi người khác nhìn thấy: trong **Cài đặt… → Màn
+hình** của biểu tượng trên thanh menu, bấm **Bật Privacy Mode** rồi **Áp dụng**. Khi bạn đang kết
+nối, màn hình của chính Mac giữ màu đen, bàn phím, trackpad và chuột của nó không tác động được vào
+phiên. Khi bạn rời đi, Mac khoá trước khi gỡ màn đen, và tự mở khoá khi bạn kết nối lại. Cửa sổ đi
+theo bạn sang màn hình của bạn rồi trở về chỗ cũ.
+
+Đặt **Require password after screen saver begins** thành **Immediately** (trong Lock Screen
+settings), nếu không Mac không khoá được. Nếu server bị dừng hoặc sập khi bạn đang kết nối, Mac được
+khoá trước khi màn đen biến mất.
+
+## Bảo mật mạng
+
+- **Chỉ VPN của bạn:** thêm `ALLOW_FROM=100.64.0.0/10,fd7a:115c:a1e0::/48` vào
+  `~/Library/Application Support/chillboizzrdp/config.env` để chỉ cho Tailscale (và chính Mac) kết
+  nối; mọi nơi khác bị cắt trước màn hình đăng nhập.
+- **Bảo vệ đăng nhập:** chỉ dùng NLA, qua TLS 1.2+. Mỗi địa chỉ được thử 10 lần mỗi phút, đăng nhập
+  sai nhiều lần sẽ bị khoá với thời gian tăng dần. Mọi lần thử đều được ghi vào
+  [nhật ký audit](docs/vi/audit-log.md).
+- Bật thêm tường lửa của macOS (System Settings → Network → Firewall).
+
+## Phím tắt
+
+Trên client Windows, phím Windows là phím Cmd của Mac.
+
+| Phím (trên client) | Tác dụng |
+|---|---|
+| **Cmd+Tab** / **Cmd+Shift+Tab** | Chuyển ứng dụng (tới / lui) |
+| **Cmd+\`** / **Cmd+Shift+\`** | Chuyển cửa sổ của ứng dụng hiện tại |
+| **Cmd+Space** | Spotlight |
+| **Cmd+Shift+3 / 4 / 5** | Chụp màn hình |
+| **Ctrl+Alt+G** | Kéo các cửa sổ bị lạc về màn hình của phiên |
+| **Ctrl+Alt+Shift+R** | Vẽ lại màn hình và đồng bộ lại âm thanh mà không cần kết nối lại |
+
+Trong `mstsc`, nếu Cmd+Tab có vẻ không ăn, đặt **Local Resources → Keyboard → Apply Windows key
+combinations** thành **On the remote computer**.
+
+## Sau khi khởi động lại Mac
+
+chillboizzrdp chạy trong phiên người dùng của bạn, nên sau khi Mac khởi động lại phải có người đăng
+nhập một lần thì mới kết nối được. Khi bật FileVault, `sudo fdesetup authrestart` mở khoá ổ đĩa cho
+một lần khởi động lại có kế hoạch. Mac đang ngủ cũng không nhận kết nối: hãy cắm điện và mở nắp máy.
+
+## Cập nhật
+
+8 giờ sáng mỗi ngày, app kiểm tra bản phát hành mới và chỉ báo khi có: tiếng chuông, thông báo và dấu
+↑ cạnh biểu tượng trên thanh menu. Mục menu đó mở trang tải về. Cài file DMG mới đè lên app cũ: thiết
+lập, mật khẩu và quyền được giữ nguyên. Mỗi phiên bản bên dưới ghi rõ thay đổi gì, để bạn quyết định
+có cập nhật hay không.
+
+Để kiểm tra file tải về, so mã SHA-256 với file `.sha256` đi kèm:
+`shasum -a 256 chillboizzrdp-<phiên bản>.dmg`.
+
+## Lịch sử phiên bản
+
+Phiên bản bạn đang dùng nằm ở dòng thứ hai của menu trên thanh menu ("Phiên bản 1.1.0"). Để cập
+nhật, cài app mới đè lên app cũ: thiết lập và mật khẩu được giữ nguyên, và quyền macOS cũng vậy nếu
+hai bản được ký bằng cùng một chứng chỉ.
+
+### 1.1.0 (2026-12-01)
+
+Nên cập nhật nếu bạn dùng Privacy Mode, nhất là trên MacBook.
+
+- **Sửa lỗi:** Mac thiết lập bằng app điều khiển không bao giờ chặn bàn phím và trackpad của chính
+  nó, vì công tắc đó chỉ có trong `config.env`. Mục Màn hình giờ có **Riêng tư khi đang kết nối**,
+  với nút **Bật Privacy Mode** bật mọi thứ cùng lúc, và công tắc riêng cho từng phần.
+- Tiếng Việt: app điều khiển, thông báo của server, hộp thoại xin quyền của macOS và tài liệu
+  hướng dẫn. Chọn trong **Language / Ngôn ngữ**.
+- Mục menu mở cửa sổ cài đặt giờ là **Cài đặt…**, và menu hiển thị phiên bản.
+- Một file tải về cho cả Mac Apple Silicon và Mac Intel (chưa thử trên Mac Intel thật).
+- Kiểm tra cập nhật hằng tuần giờ tìm bản phát hành mới của chillboizzRDP và mở trang tải về.
+
+### 1.0.0 (2026-11-30)
+
+Bản phát hành đầu tiên.
+
+- Một app duy nhất: server và app điều khiển trên thanh menu đều nằm trong `chillboizzrdp.app`.
+- Privacy Mode: màn hình đen, chặn bàn phím, chuột và phím media của chính Mac (kể cả ô mật khẩu),
+  khoá trước khi gỡ màn đen, tự mở khoá, cơ chế giám sát khoá Mac nếu không giữ được màn đen, và
+  cửa sổ đi theo bạn rồi trở về chỗ cũ, kể cả sau khi server bị sập.
+- Nếu server bị dừng hoặc sập khi bạn đang kết nối, Mac được khoá trước khi màn đen biến mất.
+- Bảo vệ mạng: `ALLOW_FROM` (chỉ VPN của bạn được kết nối), script tường lửa pf, giới hạn đăng nhập
+  và nhật ký audit.
+- Kiểm tra cập nhật hằng tuần.
+
+
+## Tài liệu
+
+| Hướng dẫn | Nội dung |
+|-------|--------------|
+| **[Hướng dẫn sử dụng](docs/vi/user-manual.md)** | Cài đặt, kết nối từ từng client, mọi mục cài đặt kèm ảnh, thiết bị, xử lý sự cố, gỡ cài đặt. |
+| [Cấu hình](docs/vi/configuration.md) | Mọi thiết lập và khoá trong `config.env`, bảo vệ đăng nhập, các chế độ không màn hình, ví dụ. |
+| [Video](docs/vi/video.md) | H.264, chụp độ phân giải Retina, xử lý độ phân giải, chỉnh bitrate. |
+| [Âm thanh](docs/vi/audio.md) | Âm thanh tới client, AAC, chuyển hướng micro. |
+| [Copy file](docs/vi/file-copy.md) | Copy file và thư mục qua clipboard. |
+| [Chuyển hướng ổ đĩa](docs/vi/drive-redirection.md) | Ổ đĩa của client hiện trong Finder. |
+| [Chuyển hướng camera](docs/vi/camera-extension-setup.md) | Webcam của client thành camera của Mac. |
+| [Chuyển hướng smart card](docs/vi/smart-card-redirection.md) | Thẻ thông minh của client dùng trong app macOS. |
+| [Nhật ký audit & SIEM](docs/vi/audit-log.md) | Sự kiện đăng nhập, kết nối và cách gửi tới SIEM. |
+
+## Giấy phép
+
+MIT hoặc Apache-2.0. File giấy phép và thông báo nằm bên trong app:
+`chillboizzrdp.app/Contents/Resources/`.
