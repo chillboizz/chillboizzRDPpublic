@@ -108,9 +108,17 @@ To check a download, compare its SHA-256 with the `.sha256` file next to it:
 
 ## Version history
 
-Your version is on the second line of the menu-bar menu ("Version 1.2.0"). To update, install the
+Your version is on the second line of the menu-bar menu ("Version 1.2.1"). To update, install the
 new app over the old one: your settings and password stay, and so do the macOS permissions if
 both were signed with the same certificate.
+
+### 1.2.1 (2026-12-02)
+
+Update if you use Privacy Mode with automatic unlock.
+
+- **Fix:** connecting to a locked Mac remembered only some of your windows (macOS hides the rest
+  behind the lock screen), so when you left, the others weren't put back and the desktop came back
+  rearranged. The window layout is now remembered again once the Mac is unlocked.
 
 ### 1.2.0 (2026-12-02)
 

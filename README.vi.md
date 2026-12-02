@@ -107,9 +107,17 @@ có cập nhật hay không.
 
 ## Lịch sử phiên bản
 
-Phiên bản bạn đang dùng nằm ở dòng thứ hai của menu trên thanh menu ("Phiên bản 1.2.0"). Để cập
+Phiên bản bạn đang dùng nằm ở dòng thứ hai của menu trên thanh menu ("Phiên bản 1.2.1"). Để cập
 nhật, cài app mới đè lên app cũ: thiết lập và mật khẩu được giữ nguyên, và quyền macOS cũng vậy nếu
 hai bản được ký bằng cùng một chứng chỉ.
+
+### 1.2.1 (2026-12-02)
+
+Nên cập nhật nếu bạn dùng Privacy Mode có tự mở khoá.
+
+- **Sửa lỗi:** khi kết nối vào một máy Mac đang khoá, app chỉ nhớ được một số cửa sổ (macOS giấu
+  các cửa sổ còn lại sau màn hình khoá), nên khi bạn rời đi, các cửa sổ kia không được trả về chỗ cũ
+  và desktop bị xáo trộn. Giờ app ghi nhớ lại bố cục cửa sổ sau khi Mac đã mở khoá.
 
 ### 1.2.0 (2026-12-02)
 
