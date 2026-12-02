@@ -23,33 +23,125 @@ Repo này chứa file tải về và tài liệu hướng dẫn. **Tải phiên 
   thanh menu riêng.
 - **Tiếng Anh hoặc tiếng Việt:** biểu tượng trên thanh menu → **Language / Ngôn ngữ**.
 
-## Yêu cầu
+## Bạn cần gì
 
-- Mac chạy **macOS 14** trở lên, Apple Silicon hoặc Intel (đã thử trên Apple Silicon), tài khoản có
-  mật khẩu.
-- Một client RDP: Windows App, `mstsc` (Remote Desktop Connection, có sẵn trong Windows) hoặc
-  FreeRDP.
-- Đường mạng tới Mac: cùng mạng LAN, hoặc qua VPN như Tailscale. **Không bao giờ mở server RDP ra IP
-  public.**
+- **Một máy Mac** chạy macOS 14 trở lên (Apple Silicon hoặc Intel), tài khoản đăng nhập có **mật khẩu**.
+  Đây là máy bạn muốn điều khiển từ xa.
+- **Một thiết bị để điều khiển**: máy tính Windows, iPhone, iPad, hoặc một máy Mac khác.
+- **Một tài khoản để đăng nhập Tailscale** (Google, Microsoft, Apple hoặc GitHub). **Cả hai máy phải
+  đăng nhập cùng một tài khoản này.**
 
-## Cài đặt
+Tailscale là một ứng dụng miễn phí cho cá nhân. Nó nối các máy của bạn thành một mạng riêng, an
+toàn, để bạn kết nối vào Mac từ bất cứ đâu mà không cần mở cổng trên router.
 
-1. Tải `chillboizzrdp-<phiên bản>.dmg` ở bản phát hành mới nhất.
-2. Mở file, kéo **chillboizzrdp** vào **Applications**.
-3. Mở **chillboizzrdp**. Lần đầu macOS sẽ chặn vì app không được Apple ký: vào **System Settings →
-   Privacy & Security** và bấm **Open Anyway**.
-4. Một biểu tượng màn hình hiện trên thanh menu. Chọn **Start (first run sets up)**: app hỏi mật khẩu
-   Mac, lưu vào Keychain và tự khởi động server mỗi lần đăng nhập.
-5. Cấp cho `chillboizzrdp` các quyền sau trong **System Settings → Privacy & Security**:
+## Hướng dẫn từng bước
 
-| Quyền | Để làm gì |
-|---|---|
-| Screen Recording | gửi hình ảnh màn hình |
-| Accessibility | chuyển bàn phím và chuột tới Mac |
-| Input Monitoring | chỉ cho Privacy Mode: khoá bàn phím của chính Mac, kể cả trong ô mật khẩu |
+### Bước 1: Cài chillboizzRDP trên máy Mac
 
-Kết nối tới địa chỉ của Mac, cổng **3390**, bằng tên người dùng và mật khẩu Mac. Hướng dẫn đầy đủ,
-từng mục cài đặt kèm ảnh và cách xử lý sự cố có trong [hướng dẫn sử dụng](docs/vi/user-manual.md).
+1. Tải file `chillboizzrdp-<phiên bản>.dmg` ở bản phát hành mới nhất
+   (mục **Assets**, bấm vào tên file `.dmg`).
+2. Mở file vừa tải, kéo biểu tượng **chillboizzrdp** vào thư mục **Applications**.
+3. Mở **Applications**, nhấp đúp **chillboizzrdp**. Lần đầu macOS sẽ báo không mở được vì app không
+   được Apple ký. Khi đó:
+   - mở **System Settings (Cài đặt hệ thống) → Privacy & Security (Quyền riêng tư & Bảo mật)**;
+   - kéo xuống dưới, bấm **Open Anyway (Vẫn mở)**, rồi nhập mật khẩu Mac nếu được hỏi.
+4. Trên thanh menu (góc trên bên phải màn hình, gần đồng hồ) xuất hiện một **biểu tượng màn hình
+   nhỏ**. Bấm vào nó, chọn **Bắt đầu (lần đầu sẽ thiết lập)** (giao diện tiếng Anh: *Start (first
+   run sets up)*).
+5. Nhập **mật khẩu đăng nhập Mac** của bạn khi được hỏi. Mật khẩu được lưu an toàn trong Keychain
+   của Mac, không gửi đi đâu.
+6. macOS sẽ xin hai quyền. Vào **System Settings → Privacy & Security** và bật **chillboizzrdp** ở
+   cả hai mục:
+   - **Screen Recording (Ghi màn hình)**: để gửi hình ảnh màn hình;
+   - **Accessibility (Trợ năng)**: để nhận bàn phím và chuột từ xa.
+7. Bấm lại biểu tượng trên thanh menu, chọn **Khởi động lại** (*Restart*) để app dùng các quyền vừa cấp.
+
+### Bước 2: Cho phép kết nối từ máy khác
+
+Mặc định app chỉ nhận kết nối từ chính máy Mac đó, nên cần bật một lần:
+
+1. Bấm biểu tượng trên thanh menu → **Cài đặt…** (*Settings…*) → mục **Kết nối** (*Connection*).
+2. Bật **Cho phép kết nối từ mạng** (*Allow connections from the network*), bấm **Cho phép**
+   (*Allow*) trong hộp thoại hiện ra.
+3. Bấm **Áp dụng** (*Apply*) ở góc dưới bên phải.
+4. Ghi lại **số cổng**: là số sau dấu `:` ở dòng **Đang lắng nghe trên** (*Listening on*), thường
+   là **3390**.
+
+### Bước 3: Cài Tailscale trên máy Mac
+
+1. Tải Tailscale cho Mac ở [tailscale.com/download](https://tailscale.com/download) (hoặc tìm
+   "Tailscale" trong App Store), rồi mở app.
+2. Bấm **Log in** và đăng nhập bằng tài khoản bạn chọn (ví dụ tài khoản Google).
+3. Khi macOS hỏi **"Tailscale" would like to add VPN configurations**, bấm **Allow** (Cho phép).
+4. Biểu tượng Tailscale xuất hiện trên thanh menu. Bấm vào nó: dòng **This Device** (Thiết bị này)
+   có tên máy Mac và một địa chỉ dạng **100.x.y.z**. Bấm vào dòng đó để sao chép, và ghi lại địa chỉ
+   này. Đây là địa chỉ để kết nối vào Mac.
+
+### Bước 4: Cài Tailscale trên máy dùng để điều khiển
+
+Đăng nhập **đúng tài khoản đã dùng ở Bước 3**, nếu không hai máy sẽ không thấy nhau.
+
+- **Windows:** tải ở [tailscale.com/download/windows](https://tailscale.com/download/windows), cài
+  đặt, rồi bấm biểu tượng Tailscale ở góc dưới bên phải màn hình (cạnh đồng hồ; có thể nằm trong mũi
+  tên **^**) → **Log in**.
+- **iPhone / iPad:** cài **Tailscale** từ App Store, mở app, **Log in**, rồi bấm **Allow** khi được
+  hỏi thêm cấu hình VPN.
+
+Khi xong, trong danh sách thiết bị của Tailscale (trên cả hai máy) sẽ thấy cả máy Mac và máy này.
+
+### Bước 5: Kết nối vào Mac
+
+Bạn cần: **địa chỉ 100.x.y.z** (Bước 3), **số cổng** (Bước 2), **tên tài khoản** và **mật khẩu**
+máy Mac.
+
+> **Tên tài khoản Mac** là tên ngắn, viết liền, không dấu. Cách xem: trên Mac mở **Finder → Go (Đi)
+> → Home (Thư mục nhà)**; tên thư mục có biểu tượng ngôi nhà chính là tên tài khoản.
+
+**Từ Windows**, dùng ứng dụng **Remote Desktop Connection** (Kết nối Máy tính Từ xa) có sẵn trong
+Windows:
+
+1. Bấm nút **Start**, gõ **Remote Desktop Connection** (hoặc **mstsc**), rồi mở ứng dụng hiện ra.
+2. Ô **Computer**: nhập `100.x.y.z:3390` (thay bằng địa chỉ và số cổng của bạn), bấm **Connect**.
+3. Khi được hỏi tài khoản: chọn **More choices → Use a different account**, nhập tên tài khoản Mac
+   và mật khẩu Mac, bấm **OK**.
+4. Nếu Windows báo *The identity of the remote computer cannot be verified*, tích **Don't ask me
+   again for connections to this computer** rồi bấm **Yes**. Cảnh báo này là bình thường.
+5. Màn hình Mac hiện ra trong cửa sổ. Bấm **Show Options → Display** để chọn toàn màn hình nếu muốn.
+
+Bạn **không cần** bật mục "Remote Desktop" trong Settings của Windows: mục đó là để người khác điều
+khiển máy Windows, không liên quan ở đây.
+
+**Từ iPhone, iPad hoặc máy Mac khác**, dùng **Windows App** của Microsoft (tải trong App Store):
+
+1. Mở Windows App, bấm **+** → **Add PC**.
+2. **PC Name**: nhập `100.x.y.z:3390`.
+3. **Credentials** → **Add Credentials**: nhập tên tài khoản Mac và mật khẩu Mac, bấm **Save**.
+4. Bấm vào ô máy vừa thêm để kết nối. Nếu có cảnh báo chứng chỉ, chọn **Continue** (Tiếp tục).
+
+### Bước 6 (khuyên dùng): Giữ máy Mac luôn sẵn sàng
+
+- Máy Mac đang **ngủ** thì không nhận kết nối. Hãy cắm sạc, và với MacBook thì để mở nắp.
+- Sau khi khởi động lại Mac, phải có người **đăng nhập vào Mac một lần** thì mới kết nối từ xa được.
+- Để **chỉ máy trong Tailscale** được kết nối: biểu tượng trên thanh menu → **Cài đặt… → Nâng cao →
+  Sửa trực tiếp config.env…**, thêm dòng dưới đây vào cuối file, lưu lại, rồi chọn **Khởi động lại**
+  trong menu:
+
+  ```
+  ALLOW_FROM=100.64.0.0/10,fd7a:115c:a1e0::/48
+  ```
+
+### Không kết nối được?
+
+Kiểm tra lần lượt:
+
+1. **Tailscale** trên cả hai máy đang bật (**Connected**) và đăng nhập **cùng một tài khoản**.
+2. Máy Mac đang **thức** và **đã đăng nhập**.
+3. Biểu tượng chillboizzrdp trên thanh menu **không bị mờ** (mờ là server đang dừng: chọn **Bắt
+   đầu**).
+4. **Cho phép kết nối từ mạng** đã bật (Bước 2), và bạn nhập đúng **địa chỉ:cổng**.
+5. Gõ đúng **tên tài khoản Mac** (tên ngắn) và **mật khẩu Mac**.
+
+Hướng dẫn đầy đủ hơn, kèm ảnh chụp từng mục cài đặt, có trong [hướng dẫn sử dụng](docs/vi/user-manual.md).
 
 ## Privacy Mode
 

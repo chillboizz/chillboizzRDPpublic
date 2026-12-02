@@ -24,33 +24,122 @@ This repository holds the downloads and the guides. **Download the latest versio
   screen, Dock and menu bar.
 - **English or Vietnamese:** menu-bar icon → **Language / Ngôn ngữ**.
 
-## Requirements
+## What you need
 
-- A Mac on **macOS 14** or later, Apple Silicon or Intel (tested on Apple Silicon), with an
-  account that has a password.
-- An RDP client: Windows App, `mstsc` (Remote Desktop Connection, built into Windows) or FreeRDP.
-- A network path to the Mac: the same LAN, or a VPN such as Tailscale. **Never expose an RDP
-  server on a public IP.**
+- **A Mac** on macOS 14 or later (Apple Silicon or Intel), with a sign-in **password**. This is
+  the Mac you'll control remotely.
+- **A device to control it from**: a Windows PC, an iPhone, an iPad, or another Mac.
+- **An account to sign in to Tailscale with** (Google, Microsoft, Apple or GitHub). **Both
+  devices must sign in with the same account.**
 
-## Install
+Tailscale is a free app for personal use. It joins your devices into a private, secure network,
+so you can reach your Mac from anywhere without opening ports on your router.
 
-1. Download `chillboizzrdp-<version>.dmg` from the latest release.
-2. Open it and drag **chillboizzrdp** to **Applications**.
-3. Open **chillboizzrdp**. The first time, macOS blocks it because it isn't signed by Apple: go
-   to **System Settings → Privacy & Security** and click **Open Anyway**.
-4. A display icon appears in the menu bar. Choose **Start (first run sets up)**: it asks for your
-   Mac password, keeps it in the Keychain and starts the server at every login.
-5. Give `chillboizzrdp` these permissions in **System Settings → Privacy & Security**:
+## Step by step
 
-| Permission | Why |
-|---|---|
-| Screen Recording | to send the screen |
-| Accessibility | to pass on keyboard and mouse |
-| Input Monitoring | Privacy Mode only: to lock out the Mac's own keyboard, even in password fields |
+### Step 1: Install chillboizzRDP on the Mac
 
-Connect to your Mac's address on port **3390** with your Mac user name and password. The full
-walk-through, every setting with screenshots, and troubleshooting are in the
-[user manual](docs/user-manual.md).
+1. Download `chillboizzrdp-<version>.dmg` from the latest release
+   (under **Assets**, click the `.dmg` file).
+2. Open it and drag **chillboizzrdp** to the **Applications** folder.
+3. Open **Applications** and double-click **chillboizzrdp**. The first time, macOS says it can't
+   be opened because it isn't signed by Apple. Then:
+   - open **System Settings → Privacy & Security**;
+   - scroll down, click **Open Anyway**, and enter your Mac password if asked.
+4. A **small display icon** appears in the menu bar (top right of the screen, near the clock).
+   Click it and choose **Start (first run sets up)**.
+5. Enter your **Mac sign-in password** when asked. It's kept safely in the Mac's Keychain and
+   never sent anywhere.
+6. macOS asks for two permissions. In **System Settings → Privacy & Security**, turn on
+   **chillboizzrdp** under both:
+   - **Screen Recording**: to send the screen;
+   - **Accessibility**: to receive the remote keyboard and mouse.
+7. Click the menu-bar icon again and choose **Restart**, so the app picks up those permissions.
+
+### Step 2: Allow connections from other devices
+
+By default the app only accepts connections from the Mac itself, so turn this on once:
+
+1. Menu-bar icon → **Settings…** → **Connection**.
+2. Turn on **Allow connections from the network**, and click **Allow** in the dialog.
+3. Click **Apply** at the bottom right.
+4. Note the **port**: the number after `:` in **Listening on**, usually **3390**.
+
+### Step 3: Install Tailscale on the Mac
+
+1. Download Tailscale for Mac from [tailscale.com/download](https://tailscale.com/download) (or
+   search "Tailscale" in the App Store) and open it.
+2. Click **Log in** and sign in with the account you chose (a Google account, for example).
+3. When macOS asks **"Tailscale" would like to add VPN configurations**, click **Allow**.
+4. The Tailscale icon appears in the menu bar. Click it: the **This Device** line shows the Mac's
+   name and an address like **100.x.y.z**. Click it to copy, and note it down. That's the
+   address you connect to.
+
+### Step 4: Install Tailscale on the device you'll control it from
+
+Sign in with **the same account as in Step 3**, or the two devices won't see each other.
+
+- **Windows:** download from [tailscale.com/download/windows](https://tailscale.com/download/windows),
+  install it, then click the Tailscale icon at the bottom right of the screen (next to the clock;
+  it may be under the **^** arrow) → **Log in**.
+- **iPhone / iPad:** install **Tailscale** from the App Store, open it, **Log in**, and tap
+  **Allow** when asked to add a VPN configuration.
+
+When it's done, Tailscale's device list (on either device) shows both the Mac and this device.
+
+### Step 5: Connect to the Mac
+
+You need: the **100.x.y.z address** (Step 3), the **port** (Step 2), and the Mac's **account
+name** and **password**.
+
+> **The Mac account name** is the short name, one word, no spaces. To find it on the Mac, open
+> **Finder → Go → Home**: the name of the folder with the house icon is your account name.
+
+**From Windows**, use **Remote Desktop Connection**, which comes with Windows:
+
+1. Click **Start**, type **Remote Desktop Connection** (or **mstsc**), and open it.
+2. In **Computer**, type `100.x.y.z:3390` (your address and port), and click **Connect**.
+3. When it asks for an account: choose **More choices → Use a different account**, type the Mac
+   account name and the Mac password, and click **OK**.
+4. If Windows says *The identity of the remote computer cannot be verified*, tick **Don't ask me
+   again for connections to this computer** and click **Yes**. That warning is normal.
+5. The Mac's screen appears in the window. **Show Options → Display** lets you choose full
+   screen.
+
+You **don't** need to turn on "Remote Desktop" in Windows Settings: that's for letting others
+control the Windows PC, which isn't involved here.
+
+**From an iPhone, iPad or another Mac**, use Microsoft's **Windows App** (from the App Store):
+
+1. Open Windows App, tap **+** → **Add PC**.
+2. **PC Name**: type `100.x.y.z:3390`.
+3. **Credentials** → **Add Credentials**: type the Mac account name and password, tap **Save**.
+4. Tap the new PC to connect. If a certificate warning appears, choose **Continue**.
+
+### Step 6 (recommended): Keep the Mac ready
+
+- A **sleeping** Mac doesn't accept connections. Keep it plugged in, and keep a MacBook's lid open.
+- After the Mac restarts, someone has to **sign in to it once** before you can connect remotely.
+- To let **only your Tailscale devices** connect: menu-bar icon → **Settings… → Advanced → Edit
+  config.env directly…**, add the line below at the end, save, then choose **Restart** in the menu:
+
+  ```
+  ALLOW_FROM=100.64.0.0/10,fd7a:115c:a1e0::/48
+  ```
+
+### Can't connect?
+
+Check, in order:
+
+1. **Tailscale** is on (**Connected**) on both devices, signed in with **the same account**.
+2. The Mac is **awake** and **signed in**.
+3. The chillboizzrdp menu-bar icon **isn't dimmed** (dimmed means the server is stopped: choose
+   **Start**).
+4. **Allow connections from the network** is on (Step 2), and you typed the right
+   **address:port**.
+5. You typed the Mac **account name** (the short one) and **Mac password** correctly.
+
+The full guide, with screenshots of every setting, is in the [user manual](docs/user-manual.md).
 
 ## Privacy Mode
 
