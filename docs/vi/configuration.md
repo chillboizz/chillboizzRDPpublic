@@ -326,7 +326,8 @@ xem ../../packaging/README.md.
                           With --enable-lossy-audio too, a second (reliable)
                           tunnel carries the video next to the lossy one for
                           audio (CHILLBOIZZRDP_UDP_SECOND_TUNNEL=0 turns it off).
---adaptive-bitrate        Opt-in. Congestion-responsive H.264 rate control on
+--adaptive-bitrate        On by default from config.env since 1.2.2
+                          (ADAPTIVE_BITRATE=0 turns it off). Congestion-responsive H.264 rate control on
                           both the UDP tunnel and the TCP path (only with
                           --enable-h264): an AIMD controller reads the client's
                           frame-ack lag (EWMA-smoothed) + retransmits and live-

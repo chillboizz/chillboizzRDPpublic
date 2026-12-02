@@ -201,6 +201,19 @@ Your version is on the second line of the menu-bar menu ("Version 1.2.1"). To up
 new app over the old one: your settings and password stay, and so do the macOS permissions if
 both were signed with the same certificate.
 
+### 1.2.2 (2026-12-02)
+
+Recommended if you use a virtual display (including the black-screen mode).
+
+- **Fix:** when the session changed the virtual display's size at connect, the app moved your
+  windows onto it, and left them there after you disconnected: the Mac's own screen showed an empty
+  desktop and apps opened their windows on the screen you couldn't see. They now come back to the
+  Mac's screen when you leave.
+- **Change:** *Adaptive bitrate* is now on by default, for new installs and existing ones (it's
+  switched on once when you update). On a slow or distant connection the picture gets softer
+  instead of freezing; on a good connection nothing changes. You can still turn it off in
+  **Settings… → Media**.
+
 ### 1.2.1 (2026-12-02)
 
 Update if you use Privacy Mode with automatic unlock.

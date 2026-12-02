@@ -203,6 +203,17 @@ Phiên bản bạn đang dùng nằm ở dòng thứ hai của menu trên thanh 
 nhật, cài app mới đè lên app cũ: thiết lập và mật khẩu được giữ nguyên, và quyền macOS cũng vậy nếu
 hai bản được ký bằng cùng một chứng chỉ.
 
+### 1.2.2 (2026-12-02)
+
+Nên cập nhật nếu bạn dùng màn hình ảo (kể cả chế độ màn hình đen).
+
+- **Sửa lỗi:** khi phiên kết nối đổi kích thước màn hình ảo, app chuyển các cửa sổ sang màn hình ảo
+  và để nguyên ở đó sau khi bạn ngắt kết nối: màn hình Mac trống trơn, mở app nào thì cửa sổ hiện ở
+  màn hình không nhìn thấy được. Giờ cửa sổ quay về màn hình Mac khi bạn rời đi.
+- **Thay đổi:** *Adaptive bitrate* giờ bật sẵn, cho cả máy cài mới lẫn máy đang dùng (tự bật một
+  lần khi cập nhật). Mạng chậm hoặc ở xa thì hình mờ đi thay vì bị đứng; mạng tốt thì không có gì
+  thay đổi. Vẫn tắt được trong **Cài đặt… → Đa phương tiện**.
+
 ### 1.2.1 (2026-12-02)
 
 Nên cập nhật nếu bạn dùng Privacy Mode có tự mở khoá.
