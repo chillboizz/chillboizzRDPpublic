@@ -213,6 +213,13 @@ Nên cập nhật nếu bạn dùng màn hình ảo (kể cả chế độ màn 
 - **Thay đổi:** *Adaptive bitrate* giờ bật sẵn, cho cả máy cài mới lẫn máy đang dùng (tự bật một
   lần khi cập nhật). Mạng chậm hoặc ở xa thì hình mờ đi thay vì bị đứng; mạng tốt thì không có gì
   thay đổi. Vẫn tắt được trong **Cài đặt… → Đa phương tiện**.
+- **Sửa lỗi:** trên một số máy Mac Intel, màn hình của chính Mac bị đổi độ phân giải (chữ to ra)
+  khi có màn hình ảo, và chỉ trở lại khi tắt app. Giờ app tự đặt lại như cũ.
+- **Log:** khi có người kết nối, cứ 30 giây log ghi một dòng tóm tắt (độ phân giải, bitrate, số
+  hình/giây, độ trễ mạng, CPU của app), nên báo lag chỉ cần gửi file log. Phiên kết thúc vì phía
+  máy điều khiển đóng hoặc mất kết nối giờ được ghi vào audit log là `client_closed` thay vì
+  `server_error`, và cảnh báo thiếu quyền Screen Recording không còn hiện khi chụp màn hình vẫn
+  chạy bình thường.
 
 ### 1.2.1 (2026-12-02)
 

@@ -132,6 +132,9 @@ heuristic `outcome`:
   (resets the IP's failure counter).
 - **`outcome="server_error"`** — the client logged in and the session then ended
   with an error (resets the counter; never a strike).
+- **`outcome="client_closed"`** *(since 1.2.2)* — the client logged in and the session
+  ended because the client went away (the window was closed or the network dropped:
+  the connection was reset). Counted exactly like `server_error`.
 - **`outcome="failure"`** — the connection errored without logging in, however long
   it lasted. A lockout strike.
 - **`outcome="closed"`** — never logged in and closed cleanly (a port scan, a client

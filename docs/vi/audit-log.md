@@ -131,6 +131,9 @@ Phát ra khi kết nối đóng, kèm `duration_ms` (thời gian sống thực t
   lại bộ đếm thất bại của IP).
 - **`outcome="server_error"`** — client đã đăng nhập rồi phiên kết thúc với lỗi
   (đặt lại bộ đếm; không bao giờ tính là một lần vi phạm).
+- **`outcome="client_closed"`** *(từ 1.2.2)* — client đã đăng nhập rồi phiên kết thúc vì
+  phía client rời đi (đóng cửa sổ hoặc mất mạng: kết nối bị reset). Tính giống hệt
+  `server_error`.
 - **`outcome="failure"`** — kết nối gặp lỗi khi chưa đăng nhập, bất kể kéo dài bao
   lâu. Tính một lần vi phạm cho lockout.
 - **`outcome="closed"`** — chưa đăng nhập và đóng sạch (một lượt quét cổng, một

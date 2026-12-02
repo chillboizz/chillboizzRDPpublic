@@ -213,6 +213,13 @@ Recommended if you use a virtual display (including the black-screen mode).
   switched on once when you update). On a slow or distant connection the picture gets softer
   instead of freezing; on a good connection nothing changes. You can still turn it off in
   **Settings… → Media**.
+- **Fix:** on some Intel Macs the Mac's own screen changed resolution (text got bigger) while the
+  virtual display was attached, and only came back when the app quit. The app now puts it back.
+- **Log:** while someone is connected, the log gets a one-line summary every 30 seconds (resolution,
+  bitrate, frames per second, network delay, the app's CPU), so a report of lag can be read from the
+  log alone. A session that ends because the client closed or lost its connection is now audited as
+  `client_closed` instead of `server_error`, and the Screen Recording warning no longer appears
+  when capture actually works.
 
 ### 1.2.1 (2026-12-02)
 
