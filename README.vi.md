@@ -199,9 +199,29 @@ có cập nhật hay không.
 
 ## Lịch sử phiên bản
 
-Phiên bản bạn đang dùng nằm ở dòng thứ hai của menu trên thanh menu ("Phiên bản 1.2.1"). Để cập
+Phiên bản bạn đang dùng nằm ở dòng thứ hai của menu trên thanh menu ("Phiên bản 1.3.0"). Để cập
 nhật, cài app mới đè lên app cũ: thiết lập và mật khẩu được giữ nguyên, và quyền macOS cũng vậy nếu
 hai bản được ký bằng cùng một chứng chỉ.
+
+### 1.3.0 (2026-12-07)
+
+Nên cập nhật: chữ nét hơn, âm thanh đến sớm hơn, ít bị kết nối lại thừa hơn. Gồm các thay đổi của
+server mã nguồn mở mà chillboizzRDP dựa trên, tới bản v0.15.0 của nó.
+
+- **Thay đổi:** *H.264 video* giờ bật sẵn, cho cả máy cài mới lẫn máy đang dùng (tự bật một lần
+  khi cập nhật). Khi màn hình có chuyển động, nó tốn ít băng thông hơn nhiều so với kiểu hình cũ, và
+  adaptive bitrate chỉ hoạt động khi H.264 bật. Máy không hỗ trợ H.264 (Windows App trên Android)
+  vẫn tự nhận kiểu hình cũ. Vẫn tắt được trong **Cài đặt… → Đa phương tiện**.
+- **Mới:** chữ nét qua H.264. Khi màn hình đứng yên, những phần vừa đổi trông như chữ hoặc giao
+  diện được gửi lại không mất nét, nên chữ, icon và viền cửa sổ hiện đúng từng điểm ảnh. Bật sẵn khi
+  dùng một màn hình; thêm `LOSSLESS_TEXT=0` vào config.env để tắt.
+- **Cải thiện:** âm thanh đến máy điều khiển sớm hơn khoảng 25 ms.
+- **Sửa lỗi:** nhả phím lúc cửa sổ điều khiển từ xa không được chọn không còn làm phím bị kẹt.
+- **Sửa lỗi:** tính năng tự phục hồi màn hình đen không còn kết nối lại thừa một phiên Remote
+  Desktop Connection trên Windows 10 đang chạy bình thường, và không còn bỏ lỡ lần thử cuối khi phiên
+  bị đen thật.
+- **Sửa lỗi:** con lăn chuột từ FreeRDP cuộn đúng tốc độ và đúng chiều.
+- **Bên trong:** thư viện RDP (IronRDP) được cập nhật lên bản mới hơn.
 
 ### 1.2.2 (2026-12-02)
 

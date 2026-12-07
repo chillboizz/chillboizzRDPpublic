@@ -28,7 +28,7 @@ packaging side, see ../packaging/README.md.
 --hidpi                   Capture the primary display at backing (Retina) pixel
                           resolution instead of logical points (e.g. 3024×1964
                           vs 1512×982) for crisp native pixels. ~4× the pixels;
-                          best with --enable-h264. Ignored with --width/--height
+                          best with H.264. Ignored with --width/--height
                           or --virtual-display. See [video.md](video.md). macOS-only.
 --no-client-resolution    Serve the Mac's native size instead of adopting the
                           resolution the client requests at connect. By default,
@@ -118,29 +118,40 @@ packaging side, see ../packaging/README.md.
                           `none` to disable translation. Keys are translated via
                           UCKeyTranslate and posted as Unicode; the Mac's own
                           input source is untouched. macOS-only.
---fps N                   Frame rate cap (default 15, or 60 with --enable-h264
+--fps N                   Frame rate cap (default 60, or 15 with --no-h264
                           — see [video.md](video.md) for why H.264 wants the higher rate)
---enable-h264             Stream the display as H.264 over EGFX (AVC420),
-                          hardware-encoded via VideoToolbox, instead of legacy
-                          bitmaps. Falls back to legacy automatically for
-                          clients that don't negotiate H.264. See [video.md](video.md).
+--no-h264                 Send legacy bitmaps only. By default the display is
+                          H.264 over EGFX (AVC420), hardware-encoded via
+                          VideoToolbox, and clients that don't negotiate H.264
+                          get legacy bitmaps. Config key: ENABLE_H264=0.
+                          --enable-h264 is still accepted and does nothing.
+                          See [video.md](video.md).
 --bitrate N               Target H.264 bitrate in Mbps (default 6; only with
-                          --enable-h264). Raise it (8–12) for sharper detail if
+                          H.264). Raise it (8–12) for sharper detail if
                           you have bandwidth headroom. With --adaptive-bitrate it
                           is the ceiling, not a fixed target. Config key: BITRATE
                           (the menu-bar controller's Media section sets it).
 --keyframe-interval SECS  H.264 periodic keyframe (IDR) interval in seconds
-                          (default 2; only with --enable-h264). Safety net for
+                          (default 2; only with H.264). Safety net for
                           transient decode glitches; fractional values OK.
 --keyframe-on-change      Force on-change H.264 keyframes (OFF by default; only
-                          with --enable-h264): an IDR on large changes (window-
+                          with H.264): an IDR on large changes (window-
                           to-front, scroll, app launch) and briefly after a click.
                           The periodic interval + flush-burst already cover this,
                           so enable it only if big updates lag. See [video.md](video.md).
 --flush-frames N          Trailing frames re-sent after each change to drain
                           mstsc's presentation buffer (default 4; only with
-                          --enable-h264). Stops the last keystroke before a pause
+                          H.264). Stops the last keystroke before a pause
                           lagging until the next keyframe. 0 disables. See [video.md](video.md).
+--no-lossless-text        Do not send text losslessly (default ON; only with
+                          H.264). Each H.264 frame updates only the
+                          32-pixel tiles that changed, and 200 ms after the screen
+                          stops changing the changed tiles with few colors (text,
+                          UI) are sent again with ClearCodec, which is lossless:
+                          H.264 4:2:0 blurs colored text. Costs a burst of data and
+                          some CPU after each change. Single-monitor sessions only;
+                          off with --capture-nv12. Config: LOSSLESS_TEXT=0.
+                          See [video.md](video.md).
 --enable-aac              Compress system audio as AAC-LC over RDPSND
                           (WAVE_FORMAT_AAC_MS) instead of raw PCM — ~11x less
                           audio bandwidth. Clients that don't decode AAC fall
@@ -329,7 +340,7 @@ packaging side, see ../packaging/README.md.
 --adaptive-bitrate        On by default from config.env since 1.2.2
                           (ADAPTIVE_BITRATE=0 turns it off). Congestion-responsive H.264 rate control on
                           both the UDP tunnel and the TCP path (only with
-                          --enable-h264): an AIMD controller reads the client's
+                          H.264): an AIMD controller reads the client's
                           frame-ack lag (EWMA-smoothed) + retransmits and live-
                           adjusts the encoder bitrate within [floor, --bitrate
                           ceiling] — backs off under congestion, climbs back when
@@ -337,7 +348,7 @@ packaging side, see ../packaging/README.md.
                           target: set it high (e.g. 8) and let it adapt. Off by
                           default.
 --enable-lossy-audio      Opt-in (implies --enable-udp-multitransport;
-                          needs --enable-aac + --enable-h264). Stream RDPSND audio
+                          needs --enable-aac + H.264). Stream RDPSND audio
                           over a LOSSY UDP/DTLS tunnel instead of TCP — the loss-
                           resilient audio path. AAC Wave2 data rides a lossy
                           RDPEUDP flow (deliver-on-arrival, no retransmit) and each
@@ -407,7 +418,7 @@ copy-paste collector configs: **`docs/siem-forwarding.md`**.
 `CHILLBOIZZRDP_LOG_MAX_FILES` (default 5); see `--log-dir`. The audit file has its own
 `CHILLBOIZZRDP_AUDIT_LOG_MAX_BYTES` / `CHILLBOIZZRDP_AUDIT_LOG_MAX_FILES`.)
 
-### Blank recovery + auto-reconnect (on by default with `--enable-h264`)
+### Blank recovery + auto-reconnect (on by default with H.264)
 
 The mstsc reconnect-blank auto-heal: on a detected blank the server sends a bare
 core Deactivation–Reactivation that makes mstsc re-map its retained surface and
@@ -486,10 +497,10 @@ Both restore the original layout when the last client disconnects, and both auto
 # Higher frame rate, custom cert dir.
 ./chillboizzrdp --fps 30 --cert-dir ~/.chillboizzrdp-certs
 
-# H.264 video over EGFX — much lower bandwidth AND crisper than legacy bitmaps.
-# Recommended for mstsc / Microsoft Remote Desktop / FreeRDP / Thincast: the
-# default legacy bitmap path looks grainy on those clients by comparison.
-./chillboizzrdp --enable-h264
+# Legacy bitmaps only, not H.264 (the default). H.264 has much lower bandwidth
+# and looks crisper on mstsc / Microsoft Remote Desktop / FreeRDP / Thincast;
+# use this only for a client that has trouble with it.
+./chillboizzrdp --no-h264
 
 # Make Windows shortcuts (Ctrl+C/V/X/…) drive macOS copy/paste; keep VSCode's
 # integrated terminal on real Ctrl.

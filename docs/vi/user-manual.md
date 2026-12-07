@@ -163,6 +163,10 @@ hiện cả bitrate video, tốc độ khung hình và độ trễ mạng.
   - *Detach*: tắt màn hình và các ứng dụng chuyển sang màn hình từ xa;
   - *Blank (lockable)*: phủ đen, và Mac vẫn khoá được;
   - *Blank (can't lock)*: cách làm đen cũ hơn; khi đang kết nối, Mac **không khoá được**.
+
+  Để che màn hình Mac, chọn *Blank (lockable)*: nó phủ đen ngay khi bạn kết nối. *Detach* nhờ macOS
+  tắt màn hình, mất khoảng 10 giây lúc kết nối và lúc rời đi. Phiên của bạn hiện ra nhanh như nhau,
+  nhưng những gì chờ kết nối (dời cửa sổ sang, mở khoá Mac) sẽ chậm hơn khoảng 10 giây.
 - **Privacy while connected**: **Turn On Privacy Mode** bật mọi công tắc riêng tư cùng lúc (xem lại
   rồi bấm Apply). *Block the Mac's own keyboard and mouse* bỏ qua phím gõ, click, cuộn và thao tác
   vuốt từ bàn phím và trackpad của chính Mac, liền máy hay cắm ngoài, khi bạn đang kết nối (con

@@ -197,9 +197,29 @@ To check a download, compare its SHA-256 with the `.sha256` file next to it:
 
 ## Version history
 
-Your version is on the second line of the menu-bar menu ("Version 1.2.1"). To update, install the
+Your version is on the second line of the menu-bar menu ("Version 1.3.0"). To update, install the
 new app over the old one: your settings and password stay, and so do the macOS permissions if
 both were signed with the same certificate.
+
+### 1.3.0 (2026-12-07)
+
+Recommended: sharper text, sound sooner, and fewer needless reconnects. Includes the changes of the
+open-source server chillboizzRDP is built on, up to its v0.15.0.
+
+- **Change:** *H.264 video* is now on by default, for new installs and existing ones (it's switched
+  on once when you update). It needs far less bandwidth than the old picture format once the screen
+  moves, and adaptive bitrate only works with it. Clients without H.264 (Windows App for Android)
+  still get the old format automatically. You can turn it off in **Settings… → Media**.
+- **New:** sharp text over H.264. When the screen goes quiet, the parts that changed and look like
+  text or UI are sent again without loss, so text, icons and window edges come out exact. On by
+  default for a single monitor; `LOSSLESS_TEXT=0` in config.env turns it off.
+- **Improvement:** sound reaches the client about 25 ms sooner.
+- **Fix:** a key released while the remote window didn't have the focus no longer stays held down.
+- **Fix:** the automatic black-screen recovery no longer reconnects a healthy Windows 10 Remote
+  Desktop Connection session, and no longer misses its last attempt on a session that really is
+  black.
+- **Fix:** the mouse wheel from FreeRDP scrolls at the right speed and in the right direction.
+- **Inside:** the RDP library (IronRDP) is updated to a newer version.
 
 ### 1.2.2 (2026-12-02)
 
