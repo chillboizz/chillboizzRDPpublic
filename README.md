@@ -197,9 +197,37 @@ To check a download, compare its SHA-256 with the `.sha256` file next to it:
 
 ## Version history
 
-Your version is on the second line of the menu-bar menu ("Version 1.3.0"). To update, install the
+Your version is on the second line of the menu-bar menu ("Version 1.4.0"). To update, install the
 new app over the old one: your settings and password stay, and so do the macOS permissions if
 both were signed with the same certificate.
+
+### 1.4.0 (2026-12-08)
+
+Recommended, especially if your Mac has more than one user account or you turned on UDP. A security
+update: it includes the changes of the open-source server chillboizzRDP is built on, up to its
+v0.16.1. **If you use smart cards, reinstall the smart-card handler after updating** (the menu-bar
+controller offers it).
+
+- **Security:** the wrong-password lockout counts every refused login, including attempts made
+  while another session is live, and only a successful login clears it. An address may have at most
+  3 connections waiting to log in at once. Loopback connections are no longer exempt unless the
+  server listens only on loopback.
+- **Security:** other accounts on the Mac can't reach chillboizzRDP's helpers any more. The black
+  screen, the app switcher, the smart-card bridge and the statistics endpoint no longer use network
+  ports (40242–40245 are gone); a redirected drive serves only its own mount; the redirected
+  microphone accepts audio only from the user at the Mac.
+- **Security:** UDP (off by default) can no longer be used to flood a third party or to fill the
+  server's memory.
+- **Security:** a file pasted onto the Mac is marked as downloaded, so macOS checks a pasted app or
+  script before it runs. Documents open as usual.
+- **Fix:** macOS no longer adds a new display to its list every time the server starts. To remove
+  the ones that piled up, run `sudo rm /Library/ColorSync/Profiles/Displays/chillboizzrdp-*.icc`.
+- **Inside:** the RDP library (IronRDP) and `serde_json` are updated.
+- **New:** after you install a new version, the menu-bar controller restarts into it by itself
+  (within about 10 seconds, or once you close Settings). Before, it kept showing the old version
+  until you quit and reopened it. It then asks whether to restart the server, which still runs the
+  old version until it restarts, and warns first if a client is connected. Updating from 1.3.0,
+  quit and reopen the controller once more; from then on it's automatic.
 
 ### 1.3.0 (2026-12-07)
 

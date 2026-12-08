@@ -128,24 +128,23 @@ client is this?" triage — never as a trust signal.
 Emitted when the connection closes, with `duration_ms` (wall-clock lifetime) and a
 heuristic `outcome`:
 
-- **`outcome="success"`** — the client logged in and the session ended cleanly
-  (resets the IP's failure counter).
-- **`outcome="server_error"`** — the client logged in and the session then ended
-  with an error (resets the counter; never a strike).
-- **`outcome="client_closed"`** *(since 1.2.2)* — the client logged in and the session
-  ended because the client went away (the window was closed or the network dropped:
-  the connection was reset). Counted exactly like `server_error`.
-- **`outcome="failure"`** — the connection errored without logging in, however long
-  it lasted. A lockout strike.
-- **`outcome="closed"`** — never logged in and closed cleanly (a port scan, a client
-  that gave up). Neither a strike nor a reset.
+- **`outcome="success"`** — a clean session, **or** a connection that ran past
+  the fail-fast window.
+- **`outcome="client_closed"`** — the client logged in and the session ended
+  because the client went away (the window was closed or the network dropped:
+  the connection was reset).
+- **`outcome="failure"`** — the connection errored **and** failed fast (within the
+  ~3 s fail-fast window) without authenticating — the scan signature.
 
-> **`disconnect.outcome` is a heuristic for the lockout logic, not the login
-> verdict.** For "did this login succeed?", read the **`auth`** event.
-> `disconnect.outcome="failure"` means "errored without logging in";
-> `auth.outcome="did_not_complete"` means "authentication actually failed." A failed
-> login by a client trying to take over a live session has an `auth` failure (which
-> counts as the strike) and no `disconnect` at all.
+  Neither affects the lockout, which counts refused logons (`auth` events with
+  `success=false`) and is reset only by an accepted one.
+
+> **`disconnect.outcome` is a heuristic label, not the login verdict, and the
+> lockout doesn't use it.** For "did this login succeed?", read the **`auth`** event.
+> `disconnect.outcome="failure"` means "errored + fast" (looked like a scan);
+> `auth.outcome="did_not_complete"` means "authentication actually failed." They
+> usually agree, but a long benign session that errors late (e.g. a flaky link)
+> is `disconnect.outcome="success"` with no `auth` failure.
 
 ## Field reference
 

@@ -80,7 +80,10 @@ Sau đó kiểm tra đầu đọc đã đăng ký bằng `system_profiler SPSmar
 > khớp VID/PID của bundle, nên một server không màn hình cần một thiết bị USB cắm cố định
 > (USB nào cũng làm trigger được — chọn nó khi cài hoặc gán bằng `IFD_VID`/`IFD_PID`); sau khi
 > cài, rút ra cắm lại thiết bị để `slotd` nạp driver. Handler giao tiếp với chillboizzrdp qua
-> cổng loopback 40242 (`CHILLBOIZZRDP_SCARD_PORT`). Không cần thẻ vật lý để thử: hãy tạo một
+> một Unix socket riêng, `~/Library/Application Support/chillboizzrdp/scard.sock` (chỉ root và
+> người dùng của bạn). **Sau khi nâng cấp từ một bản còn dùng cổng 40242, hãy cài lại handler**
+> (controller sẽ đề nghị): handler cũ không tìm thấy cầu nối và báo không có đầu đọc. Không cần
+> thẻ vật lý để thử: hãy tạo một
 > **TPM virtual smart card** trên Windows (`tpmvscmgr create …`) rồi chuyển hướng nó.
 
 > **Nạp lại sau khi nâng cấp.** `slotd` giữ handler đã nạp trong bộ nhớ suốt vòng đời của nó

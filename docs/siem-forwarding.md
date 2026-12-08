@@ -59,7 +59,7 @@ Notes:
   suppresses security events.
 - The file self-rotates (stable live name `chillboizzrdp-audit.log`, archives `.1`, `.2`, …), so the
   collector always tails the same path.
-- **Loopback is exempt** from the auth guard, and audit events fire for real (non-loopback)
+- **Loopback is exempt** from the auth guard when chillboizzrdp is bound to loopback, and audit events fire for real (non-loopback)
   peers — i.e. the stream is meaningful only when `--bind` exposes the server off-loopback.
 
 ## Schema (v1)

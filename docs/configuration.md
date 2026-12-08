@@ -356,15 +356,16 @@ packaging side, see ../packaging/README.md.
                           dedups), so an independent-loss link of rate p drops a
                           payload only at p^2. Verified smooth on mstsc at
                           5/10/15% loss where single-send glitches. Off by default.
---stats-endpoint          Expose a loopback (127.0.0.1) READ-ONLY live-telemetry
+--stats-endpoint          Expose a READ-ONLY live-telemetry
                           endpoint the menu-bar controller's Status pane reads:
                           current H.264 bitrate + ceiling, link RTT, standing
                           queue, fps, frames sent, session size. One JSON line per
                           connect, then closes — NO disk writes (the snapshot is
                           in-memory, updated in the encode path). Default OFF; the
                           runtime path is a byte-identical no-op when off. Carries
-                          no client IP/hostname. Port CHILLBOIZZRDP_STATS_PORT (40245).
-                          Config keys: STATS_ENDPOINT, STATS_PORT.
+                          no client IP/hostname. A Unix socket next to config.env
+                          (stats.sock, mode 0600, this user only).
+                          Config key: STATS_ENDPOINT.
 ```
 
 `RUST_LOG=debug` for verbose logging. Under `RUST_LOG`, `rustls=error` is added unless the value
@@ -375,8 +376,9 @@ invalid `RUST_LOG` is not used: chillboizzrdp logs a warning at start and uses t
 
 In front of the NLA/CredSSP gate, chillboizzrdp rate-limits and (briefly, escalating) locks out
 source IPs that hammer the port, and writes a per-connection audit line. **Loopback
-(`127.0.0.1`/`::1`) is always exempt**, so this only bites when `--bind` exposes the server
-to other hosts — you can't lock yourself out locally. The defaults are conservative; these
+(`127.0.0.1`/`::1`) is exempt when the server listens only on loopback**, so you can't lock
+yourself out locally; when `--bind` exposes it to other hosts, loopback connections are
+counted too (`GUARD_EXEMPT_LOOPBACK=1` exempts them anyway). The defaults are conservative; these
 are env-only (no CLI flags) and can be set via `config.env` (the matching keys are shown) or
 the LaunchAgent plist's `EnvironmentVariables`:
 
@@ -385,17 +387,21 @@ CHILLBOIZZRDP_CONN_GUARD=1               # master switch (0/off = disable rate-l
 CHILLBOIZZRDP_AUDIT_LOG=1                # connection audit log (independent of the guard)          [AUDIT_LOG]
 CHILLBOIZZRDP_GUARD_RL_MAX=10            # max attempts per window per IP (0 = no rate-limit)        [GUARD_RL_MAX]
 CHILLBOIZZRDP_GUARD_RL_WINDOW_SECS=60    # rate-limit sliding window                                 [GUARD_RL_WINDOW_SECS]
-CHILLBOIZZRDP_GUARD_FAIL_THRESHOLD=5     # consecutive failures before lockout (0 = no lockout)      [GUARD_FAIL_THRESHOLD]
+CHILLBOIZZRDP_GUARD_FAIL_THRESHOLD=5     # consecutive refused logons before lockout (0 = no lockout) [GUARD_FAIL_THRESHOLD]
+CHILLBOIZZRDP_GUARD_FAILFAST_SECS=3      # audit label only: unauthenticated errors this fast log as failures  [GUARD_FAILFAST_SECS]
 CHILLBOIZZRDP_ALLOW_FROM=100.64.0.0/10   # only these source networks (+ loopback) may connect          [ALLOW_FROM]
 CHILLBOIZZRDP_GUARD_COOLDOWN_BASE_SECS=30  # first lockout length, doubles per extra failure          [GUARD_COOLDOWN_BASE_SECS]
 CHILLBOIZZRDP_GUARD_COOLDOWN_MAX_SECS=900  # lockout escalation cap (15 min)                          [GUARD_COOLDOWN_MAX_SECS]
+CHILLBOIZZRDP_GUARD_MAX_PENDING=3        # connections per address awaiting a login verdict (0 = no cap)  [GUARD_MAX_PENDING]
+CHILLBOIZZRDP_GUARD_EXEMPT_LOOPBACK=     # loopback bypasses the guard; default: only when BIND is loopback  [GUARD_EXEMPT_LOOPBACK]
 ```
 
 The lockout **escalates and auto-expires** (no manual unlock): with the defaults it triggers
 at the 5th consecutive failure, then 30s → 60 → 120 → 240 → 480 → 900s (cap) as the IP keeps
-failing past each cooldown; **only a successful login resets that IP to 0**. Every connection
-that errors without logging in is a strike, however long it lasted; an error after logging in
-(mstsc reconnect-blank, a flaky link) never is. Audit lines are
+failing past each cooldown. A failure is a **refused NLA logon** (including a takeover
+attempt while another session is live), and **only an accepted logon resets that IP to 0**;
+how an unauthenticated connection ends neither counts nor resets. A client that authenticated
+and then errored (mstsc reconnect-blank, flaky link) never counts. Audit lines are
 tagged `chillboizzrdp::audit`: `grep 'chillboizzrdp::audit' ~/Library/Logs/chillboizzrdp.log` shows
 `event="accept|reject|auth|disconnect"` with `src_ip`/`src_port`, and (for rejects) the reason
 and retry-after. The `auth` event is the explicit CredSSP/NLA login verdict

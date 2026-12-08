@@ -77,7 +77,10 @@ and the port, **3390**. Connect to **`<address>:3390`**, for example `192.168.0.
 - **Remote Desktop Connection (mstsc)** on Windows: type `192.168.0.20:3390` as the computer and
   click **Connect**; it asks for the user name and password.
 - **FreeRDP** on Linux or macOS:
-  `sdl-freerdp /v:192.168.0.20:3390 /u:<mac-user> /gfx:AVC420`
+  `sdl-freerdp /v:192.168.0.20:3390 /u:<mac-user> /gfx:AVC420 /sound`
+  Without `/sound` FreeRDP plays no sound. Add `/drive:<name>,<folder>` to bring a folder and
+  `/microphone` for the microphone (on macOS: `/microphone:sys:mac,channel:2`, see
+  [Bringing your devices along](#bringing-your-devices-along)).
 
 **The certificate prompt.** The first time, the client warns that it can't verify the remote
 computer's identity: chillboizzrdp uses its own certificate, named after your Mac. Accept it (most
@@ -290,7 +293,11 @@ PC's **Edit › Devices & Audio** (names vary a little by platform).
 Notes:
 - **Microphone**: installing the driver needs an administrator password and restarts the Mac's
   sound system briefly. While a session is using it, other user accounts on the same Mac could
-  listen in.
+  listen in. **FreeRDP on macOS** needs `/microphone:sys:mac,channel:2`: its Mac microphone only
+  records in stereo, and with plain `/microphone` it gives up without an error (a FreeRDP bug,
+  [FreeRDP#14489](https://github.com/FreeRDP/FreeRDP/issues/14489), fixed in FreeRDP releases after
+  3.34.1; with such a release plain `/microphone` works). macOS also asks once whether
+  the app that started FreeRDP (e.g. Terminal) may use the microphone.
 - **Webcam**: after **Enable chillboizzrdp Camera…**, macOS asks you to allow it: **System Settings ›
   Privacy & Security**, "System software from … was blocked", **Allow**.
 - **Smart card**: macOS only loads the handler when a particular USB device is plugged in, so an
@@ -334,11 +341,19 @@ client.
 **Video is choppy or slow.** Over a VPN, lower the bitrate (Media) or turn off the client's
 Retina option. Heavy work on the Mac itself (a big compile, for instance) also slows the session.
 
+**Sessions get choppier over days on a Mac whose monitor is switched off.** A monitor that is off but
+still plugged in can leave macOS's color service busy around the clock. Unplug the monitor (or keep
+it on), then see this note for the one-time cleanup.
+
 **The sound stopped, or lags behind the picture.** Press **Ctrl+Alt+Shift+R**.
 
 **With several monitors, the whole desktop is squeezed into the middle.** mstsc's **Smart
 sizing** is on and scaled the session into a one-monitor window. Turn Smart sizing off (the
 window's system menu, then save the connection), or for now restore the window and maximize it.
+
+**mstsc shows scrollbars, or the desktop doesn't resize when you maximize the window or move it
+to another monitor.** mstsc saved a fixed size the last time it was closed while windowed. In
+mstsc's **Display** tab, move the size slider back to **Full Screen**, then connect.
 
 **Some windows are missing.** Press **Ctrl+Alt+G** to bring them onto the remote display.
 

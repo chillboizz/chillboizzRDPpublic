@@ -356,15 +356,16 @@ xem ../../packaging/README.md.
                           dedups), so an independent-loss link of rate p drops a
                           payload only at p^2. Verified smooth on mstsc at
                           5/10/15% loss where single-send glitches. Off by default.
---stats-endpoint          Expose a loopback (127.0.0.1) READ-ONLY live-telemetry
+--stats-endpoint          Expose a READ-ONLY live-telemetry
                           endpoint the menu-bar controller's Status pane reads:
                           current H.264 bitrate + ceiling, link RTT, standing
                           queue, fps, frames sent, session size. One JSON line per
                           connect, then closes — NO disk writes (the snapshot is
                           in-memory, updated in the encode path). Default OFF; the
                           runtime path is a byte-identical no-op when off. Carries
-                          no client IP/hostname. Port CHILLBOIZZRDP_STATS_PORT (40245).
-                          Config keys: STATS_ENDPOINT, STATS_PORT.
+                          no client IP/hostname. A Unix socket next to config.env
+                          (stats.sock, mode 0600, this user only).
+                          Config key: STATS_ENDPOINT.
 ```
 
 Dùng `RUST_LOG=debug` để có log chi tiết. Khi dùng `RUST_LOG`, `rustls=error` được thêm vào trừ khi
@@ -376,8 +377,9 @@ khi khởi động và dùng bộ lọc mặc định.
 
 Đứng trước cổng NLA/CredSSP, chillboizzrdp giới hạn tần suất và khóa tạm thời (ngắn, tăng dần) các IP
 nguồn dội liên tục vào cổng, đồng thời ghi một dòng audit cho mỗi kết nối. **Loopback
-(`127.0.0.1`/`::1`) luôn được miễn**, nên cơ chế này chỉ có tác dụng khi `--bind` mở server ra
-các máy khác — bạn không thể tự khóa mình khi dùng cục bộ. Giá trị mặc định khá thận trọng; các
+(`127.0.0.1`/`::1`) được miễn khi server chỉ lắng nghe trên loopback**, nên bạn không thể tự khóa
+mình khi dùng cục bộ; khi `--bind` mở server ra các máy khác, kết nối loopback cũng bị tính
+(`GUARD_EXEMPT_LOOPBACK=1` để vẫn miễn cho chúng). Giá trị mặc định khá thận trọng; các
 biến này chỉ có dạng biến môi trường (không có flag CLI) và có thể đặt qua `config.env` (key tương
 ứng được ghi kèm) hoặc trong `EnvironmentVariables` của plist LaunchAgent:
 
@@ -386,17 +388,21 @@ CHILLBOIZZRDP_CONN_GUARD=1               # master switch (0/off = disable rate-l
 CHILLBOIZZRDP_AUDIT_LOG=1                # connection audit log (independent of the guard)          [AUDIT_LOG]
 CHILLBOIZZRDP_GUARD_RL_MAX=10            # max attempts per window per IP (0 = no rate-limit)        [GUARD_RL_MAX]
 CHILLBOIZZRDP_GUARD_RL_WINDOW_SECS=60    # rate-limit sliding window                                 [GUARD_RL_WINDOW_SECS]
-CHILLBOIZZRDP_GUARD_FAIL_THRESHOLD=5     # consecutive failures before lockout (0 = no lockout)      [GUARD_FAIL_THRESHOLD]
+CHILLBOIZZRDP_GUARD_FAIL_THRESHOLD=5     # consecutive refused logons before lockout (0 = no lockout) [GUARD_FAIL_THRESHOLD]
+CHILLBOIZZRDP_GUARD_FAILFAST_SECS=3      # audit label only: unauthenticated errors this fast log as failures  [GUARD_FAILFAST_SECS]
 CHILLBOIZZRDP_ALLOW_FROM=100.64.0.0/10   # only these source networks (+ loopback) may connect          [ALLOW_FROM]
 CHILLBOIZZRDP_GUARD_COOLDOWN_BASE_SECS=30  # first lockout length, doubles per extra failure          [GUARD_COOLDOWN_BASE_SECS]
 CHILLBOIZZRDP_GUARD_COOLDOWN_MAX_SECS=900  # lockout escalation cap (15 min)                          [GUARD_COOLDOWN_MAX_SECS]
+CHILLBOIZZRDP_GUARD_MAX_PENDING=3        # connections per address awaiting a login verdict (0 = no cap)  [GUARD_MAX_PENDING]
+CHILLBOIZZRDP_GUARD_EXEMPT_LOOPBACK=     # loopback bypasses the guard; default: only when BIND is loopback  [GUARD_EXEMPT_LOOPBACK]
 ```
 
 Việc khóa **tăng dần và tự hết hạn** (không cần mở khóa thủ công): với giá trị mặc định, nó kích hoạt
 ở lần thất bại liên tiếp thứ 5, rồi 30s → 60 → 120 → 240 → 480 → 900s (mức trần) khi IP đó tiếp tục
-thất bại sau mỗi lần hết thời gian chờ; **chỉ một lần đăng nhập thành công mới đưa IP đó về 0**. Mọi
-kết nối bị lỗi mà chưa đăng nhập đều tính là một lần vi phạm, bất kể kéo dài bao lâu; lỗi xảy ra sau
-khi đã đăng nhập (mstsc reconnect-blank, đường truyền chập chờn) thì không bao giờ bị tính. Các dòng audit
+thất bại sau mỗi lần hết thời gian chờ. Một lần thất bại là một **lần đăng nhập NLA bị từ chối** (kể cả
+khi cố chiếm phiên trong lúc một phiên khác đang chạy), và **chỉ một lần đăng nhập được chấp nhận mới
+đưa IP đó về 0**; cách một kết nối chưa xác thực kết thúc thì không tính và cũng không xoá bộ đếm. Một
+client đã xác thực rồi mới gặp lỗi (mstsc reconnect-blank, đường truyền chập chờn) không bao giờ bị tính. Các dòng audit
 được gắn tag `chillboizzrdp::audit`: `grep 'chillboizzrdp::audit' ~/Library/Logs/chillboizzrdp.log` hiển thị
 `event="accept|reject|auth|disconnect"` kèm `src_ip`/`src_port`, và (với reject) lý do cùng
 thời điểm được thử lại. Event `auth` là kết quả đăng nhập CredSSP/NLA tường minh

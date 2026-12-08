@@ -79,7 +79,10 @@ cổng **3390**. Kết nối tới **`<address>:3390`**, ví dụ `192.168.0.20:
 - **Remote Desktop Connection (mstsc)** trên Windows: gõ `192.168.0.20:3390` vào ô máy tính rồi
   click **Connect**; nó sẽ hỏi tên người dùng và mật khẩu.
 - **FreeRDP** trên Linux hoặc macOS:
-  `sdl-freerdp /v:192.168.0.20:3390 /u:<mac-user> /gfx:AVC420`
+  `sdl-freerdp /v:192.168.0.20:3390 /u:<mac-user> /gfx:AVC420 /sound`
+  Không có `/sound` thì FreeRDP không phát âm thanh. Thêm `/drive:<tên>,<thư mục>` để mang theo
+  một thư mục và `/microphone` để dùng micro (trên macOS: `/microphone:sys:mac,channel:2`, xem
+  [Mang thiết bị của bạn vào phiên](#mang-thiết-bị-của-bạn-vào-phiên)).
 
 **Cảnh báo chứng chỉ.** Lần đầu, client cảnh báo rằng nó không xác minh được danh tính máy
 từ xa: chillboizzrdp dùng chứng chỉ riêng, đặt theo tên Mac của bạn. Hãy chấp nhận (hầu hết
@@ -294,7 +297,11 @@ trước khi kết nối. Trong mstsc là **Show Options › Local Resources**; 
 Ghi chú:
 - **Microphone**: cài driver cần mật khẩu quản trị và khởi động lại hệ thống âm thanh của Mac
   trong chốc lát. Khi một phiên đang dùng nó, các tài khoản người dùng khác trên cùng Mac có thể
-  nghe được.
+  nghe được. **FreeRDP trên macOS** cần `/microphone:sys:mac,channel:2`: micro Mac của nó chỉ
+  ghi âm stereo, và với `/microphone` thường nó bỏ cuộc mà không báo lỗi (một lỗi của FreeRDP,
+  [FreeRDP#14489](https://github.com/FreeRDP/FreeRDP/issues/14489), đã sửa trong các bản FreeRDP
+  sau 3.34.1; với các bản đó `/microphone` thường là được). macOS cũng hỏi một lần xem ứng dụng
+  khởi chạy FreeRDP (ví dụ Terminal) có được dùng micro không.
 - **Webcam**: sau **Enable chillboizzrdp Camera…**, macOS yêu cầu bạn cho phép: **System Settings ›
   Privacy & Security**, "System software from … was blocked", **Allow**.
 - **Smart card**: macOS chỉ nạp handler khi một thiết bị USB cụ thể được cắm vào, nên Mac không
@@ -336,6 +343,14 @@ giây. Nếu không, nhấn **Ctrl+Alt+Shift+R**, hoặc đóng rồi mở lại
 
 **Video giật hoặc chậm.** Qua VPN, hãy giảm bitrate (Media) hoặc tắt tuỳ chọn Retina của client.
 Việc nặng trên chính Mac (ví dụ biên dịch lớn) cũng làm phiên chậm đi.
+
+**Phiên giật dần qua nhiều ngày trên một Mac có màn hình đang tắt.** Một màn hình tắt nhưng vẫn
+cắm có thể khiến dịch vụ màu của macOS bận suốt ngày đêm. Rút màn hình ra (hoặc để nó bật), rồi xem
+ghi chú này để dọn một lần.
+
+**mstsc hiện thanh cuộn, hoặc màn hình không đổi kích thước khi bạn phóng to cửa sổ hay kéo sang
+màn hình khác.** Lần cuối mstsc được đóng ở chế độ cửa sổ, nó đã lưu một kích thước cố định. Trong
+tab **Display** của mstsc, kéo thanh kích thước về lại **Full Screen**, rồi kết nối.
 
 **Âm thanh bị mất, hoặc trễ so với hình.** Nhấn **Ctrl+Alt+Shift+R**.
 

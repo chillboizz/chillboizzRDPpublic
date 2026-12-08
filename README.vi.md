@@ -199,9 +199,37 @@ có cập nhật hay không.
 
 ## Lịch sử phiên bản
 
-Phiên bản bạn đang dùng nằm ở dòng thứ hai của menu trên thanh menu ("Phiên bản 1.3.0"). Để cập
+Phiên bản bạn đang dùng nằm ở dòng thứ hai của menu trên thanh menu ("Phiên bản 1.4.0"). Để cập
 nhật, cài app mới đè lên app cũ: thiết lập và mật khẩu được giữ nguyên, và quyền macOS cũng vậy nếu
 hai bản được ký bằng cùng một chứng chỉ.
+
+### 1.4.0 (2026-12-08)
+
+Nên cập nhật, nhất là khi Mac có nhiều tài khoản người dùng hoặc bạn đã bật UDP. Đây là bản cập
+nhật bảo mật: gồm các thay đổi của server mã nguồn mở mà chillboizzRDP dựa trên, tới bản v0.16.1
+của nó. **Nếu bạn dùng thẻ thông minh, hãy cài lại trình xử lý thẻ thông minh sau khi cập nhật**
+(controller trên thanh menu sẽ đề nghị).
+
+- **Bảo mật:** cơ chế khoá khi sai mật khẩu đếm mọi lần đăng nhập bị từ chối, kể cả khi đang có một
+  phiên khác, và chỉ một lần đăng nhập thành công mới xoá bộ đếm. Mỗi địa chỉ chỉ được có tối đa 3
+  kết nối đang chờ đăng nhập cùng lúc. Kết nối loopback không còn được miễn, trừ khi server chỉ
+  lắng nghe trên loopback.
+- **Bảo mật:** các tài khoản khác trên Mac không còn với tới các thành phần phụ của chillboizzRDP.
+  Màn đen, trình chuyển ứng dụng, cầu nối thẻ thông minh và endpoint thống kê không còn dùng cổng
+  mạng (bỏ các cổng 40242–40245); ổ đĩa chuyển hướng chỉ phục vụ đúng mount của nó; micro chuyển
+  hướng chỉ nhận âm thanh từ người dùng đang ngồi ở Mac.
+- **Bảo mật:** UDP (tắt sẵn) không còn bị lợi dụng để gửi dồn dữ liệu tới máy khác hoặc làm đầy bộ
+  nhớ server.
+- **Bảo mật:** file dán vào Mac được đánh dấu là tải về, nên macOS kiểm tra ứng dụng hay script được
+  dán trước khi chạy. Tài liệu vẫn mở như bình thường.
+- **Sửa lỗi:** macOS không còn thêm một màn hình mới vào danh sách mỗi lần server khởi động. Để xoá
+  những cái đã tích lại, chạy `sudo rm /Library/ColorSync/Profiles/Displays/chillboizzrdp-*.icc`.
+- **Bên trong:** thư viện RDP (IronRDP) và `serde_json` được cập nhật.
+- **Mới:** sau khi cài bản mới, controller trên thanh menu tự khởi động lại thành bản mới (trong
+  khoảng 10 giây, hoặc khi bạn đóng Settings). Trước đây nó vẫn báo bản cũ cho tới khi bạn thoát
+  và mở lại. Sau đó nó hỏi có khởi động lại server không, vì server vẫn chạy bản cũ cho tới khi
+  được khởi động lại, và báo trước nếu đang có client kết nối. Nếu cập nhật từ 1.3.0, hãy thoát và
+  mở lại controller thêm một lần nữa; từ đó trở đi sẽ tự động.
 
 ### 1.3.0 (2026-12-07)
 
