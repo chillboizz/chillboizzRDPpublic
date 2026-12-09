@@ -199,15 +199,31 @@ có cập nhật hay không.
 
 ## Lịch sử phiên bản
 
-Phiên bản bạn đang dùng nằm ở dòng thứ hai của menu trên thanh menu ("Phiên bản 1.4.0"). Để cập
+Phiên bản bạn đang dùng nằm ở dòng thứ hai của menu trên thanh menu ("Phiên bản 1.5.0"). Để cập
 nhật, cài app mới đè lên app cũ: thiết lập và mật khẩu được giữ nguyên, và quyền macOS cũng vậy nếu
 hai bản được ký bằng cùng một chứng chỉ.
+
+### 1.5.0 (2026-12-09)
+
+Không bắt buộc: chỉ có ích khi bạn đặt một tunnel hoặc reverse proxy phía trước chillboizzRDP trên
+cùng máy Mac. Kết nối trực tiếp thì không có gì thay đổi.
+
+- **Mới:** *Accept connections from a local relay* (Settings → Advanced, cấu hình `RELAY_SOCKET=1`,
+  tắt sẵn). Tunnel hoặc reverse proxy trên Mac này có thể chuyển kết nối qua một socket riêng chỉ
+  tài khoản của bạn dùng được, kèm địa chỉ thật của từng client. Cơ chế khoá khi sai mật khẩu và
+  nhật ký audit khi đó tính đúng client thay vì chính Mac. Cách thiết lập, kèm ví dụ HAProxy:
+  docs/relay-socket.md (tiếng Anh).
+- **Bảo mật:** đăng nhập sai qua relay còn bị giới hạn chung cho mọi địa chỉ: quá 20 lần trong một
+  giờ (`RELAY_MAX_FAILURES`, `RELAY_FAILURE_WINDOW_SECS`) thì các kết nối mới qua relay bị từ chối
+  cho tới khi lần sai cũ nhất đã qua một giờ. Kết nối trực tiếp không bị ảnh hưởng.
+- **Sửa lỗi:** chú thích của *Live statistics endpoint* trong Settings không còn ghi là dùng cổng
+  loopback (từ 1.4.0 nó đã là một socket riêng).
+- **Bên trong:** thư viện RDP (IronRDP) được cập nhật.
 
 ### 1.4.0 (2026-12-08)
 
 Nên cập nhật, nhất là khi Mac có nhiều tài khoản người dùng hoặc bạn đã bật UDP. Đây là bản cập
-nhật bảo mật: gồm các thay đổi của server mã nguồn mở mà chillboizzRDP dựa trên, tới bản v0.16.1
-của nó. **Nếu bạn dùng thẻ thông minh, hãy cài lại trình xử lý thẻ thông minh sau khi cập nhật**
+nhật bảo mật. **Nếu bạn dùng thẻ thông minh, hãy cài lại trình xử lý thẻ thông minh sau khi cập nhật**
 (controller trên thanh menu sẽ đề nghị).
 
 - **Bảo mật:** cơ chế khoá khi sai mật khẩu đếm mọi lần đăng nhập bị từ chối, kể cả khi đang có một
@@ -233,8 +249,7 @@ của nó. **Nếu bạn dùng thẻ thông minh, hãy cài lại trình xử l�
 
 ### 1.3.0 (2026-12-07)
 
-Nên cập nhật: chữ nét hơn, âm thanh đến sớm hơn, ít bị kết nối lại thừa hơn. Gồm các thay đổi của
-server mã nguồn mở mà chillboizzRDP dựa trên, tới bản v0.15.0 của nó.
+Nên cập nhật: chữ nét hơn, âm thanh đến sớm hơn, ít bị kết nối lại thừa hơn.
 
 - **Thay đổi:** *H.264 video* giờ bật sẵn, cho cả máy cài mới lẫn máy đang dùng (tự bật một lần
   khi cập nhật). Khi màn hình có chuyển động, nó tốn ít băng thông hơn nhiều so với kiểu hình cũ, và

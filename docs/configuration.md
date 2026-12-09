@@ -366,6 +366,18 @@ packaging side, see ../packaging/README.md.
                           no client IP/hostname. A Unix socket next to config.env
                           (stats.sock, mode 0600, this user only).
                           Config key: STATS_ENDPOINT.
+--relay-socket            Also accept connections from a relay on this Mac (a
+                          tunnel or reverse proxy) through a private Unix socket
+                          next to config.env (relay.sock, mode 0600, this user
+                          only). Each connection must start with a PROXY protocol
+                          v2 header naming the client; that address is used for
+                          the login lockout, the rate limit and the audit log.
+                          TLS and NLA still run end to end with the client; the
+                          TCP listener never reads a PROXY header. Refused logons
+                          through the relay are also capped across all addresses
+                          (RELAY_MAX_FAILURES, default 20, 0 = no cap, within
+                          RELAY_FAILURE_WINDOW_SECS, default 3600). Default OFF.
+                          Config key: RELAY_SOCKET. See relay-socket.md.
 ```
 
 `RUST_LOG=debug` for verbose logging. Under `RUST_LOG`, `rustls=error` is added unless the value

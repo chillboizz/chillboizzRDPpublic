@@ -215,6 +215,11 @@ client khác một desktop bình thường (xem [Cấu hình](configuration.md))
   hơn khi đường truyền bận. *Move video onto UDP* còn thử nghiệm. Đường truyền chậm (VPN) tự động
   ở lại TCP, và các client khác bỏ qua tuỳ chọn này.
 - **Live statistics endpoint**: hiện số liệu video trực tiếp trong [Status](#status).
+- **Accept connections from a local relay**: dành cho tunnel hoặc reverse proxy chạy trên Mac này.
+  Nó chuyển kết nối qua một socket riêng và báo cho chillboizzrdp địa chỉ thật của từng client, nên
+  giới hạn đăng nhập và nhật ký audit thấy đúng client thay vì chính Mac. Cứ để tắt, trừ khi hướng dẫn
+  của relay yêu cầu. Cách thiết lập, kèm ví dụ HAProxy: Relay socket cục bộ
+  (tiếng Anh).
 - **Extra flags**, **Edit config.env directly…**, **Open Logs**: cho các thiết lập không có trong
   cửa sổ, và để khắc phục sự cố (xem [Cấu hình](configuration.md) cho mọi tuỳ chọn).
 - **Permissions**: chillboizzrdp đã có quyền Screen Recording và Accessibility chưa, kèm nút mở

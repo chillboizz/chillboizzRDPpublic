@@ -197,15 +197,31 @@ To check a download, compare its SHA-256 with the `.sha256` file next to it:
 
 ## Version history
 
-Your version is on the second line of the menu-bar menu ("Version 1.4.0"). To update, install the
+Your version is on the second line of the menu-bar menu ("Version 1.5.0"). To update, install the
 new app over the old one: your settings and password stay, and so do the macOS permissions if
 both were signed with the same certificate.
+
+### 1.5.0 (2026-12-09)
+
+Optional: only useful if you put a tunnel or reverse proxy in front of chillboizzRDP on the same
+Mac. Nothing changes if you connect directly.
+
+- **New:** *Accept connections from a local relay* (Settings → Advanced, config `RELAY_SOCKET=1`,
+  off by default). A tunnel or reverse proxy on this Mac can forward connections through a private
+  socket that only your account can use, telling chillboizzRDP each client's real address. The
+  wrong-password lockout and the audit log then count the actual client instead of the Mac itself.
+  Setup, with an HAProxy example: docs/relay-socket.md.
+- **Security:** wrong passwords through the relay are also capped across all addresses: after 20
+  within an hour (`RELAY_MAX_FAILURES`, `RELAY_FAILURE_WINDOW_SECS`), new relayed connections are
+  refused until the oldest failure is an hour old. Direct connections aren't affected.
+- **Fix:** the Settings caption for *Live statistics endpoint* no longer says it uses a loopback
+  port (it has been a private socket since 1.4.0).
+- **Inside:** the RDP library (IronRDP) is updated.
 
 ### 1.4.0 (2026-12-08)
 
 Recommended, especially if your Mac has more than one user account or you turned on UDP. A security
-update: it includes the changes of the open-source server chillboizzRDP is built on, up to its
-v0.16.1. **If you use smart cards, reinstall the smart-card handler after updating** (the menu-bar
+update. **If you use smart cards, reinstall the smart-card handler after updating** (the menu-bar
 controller offers it).
 
 - **Security:** the wrong-password lockout counts every refused login, including attempts made
@@ -231,8 +247,7 @@ controller offers it).
 
 ### 1.3.0 (2026-12-07)
 
-Recommended: sharper text, sound sooner, and fewer needless reconnects. Includes the changes of the
-open-source server chillboizzRDP is built on, up to its v0.15.0.
+Recommended: sharper text, sound sooner, and fewer needless reconnects.
 
 - **Change:** *H.264 video* is now on by default, for new installs and existing ones (it's switched
   on once when you update). It needs far less bandwidth than the old picture format once the screen
