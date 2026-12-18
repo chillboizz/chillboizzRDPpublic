@@ -44,25 +44,42 @@ controller.
 
 ## Khởi động lần đầu
 
-1. Mở **chillboizzrdp** từ Applications. Đây là ứng dụng thanh menu nên không có gì hiện
-   trên Dock; hãy tìm một **biểu tượng màn hình** nhỏ trên thanh menu (mờ khi server đang dừng).
-   Nếu không thấy, có thể nó bị che sau tai thỏ hoặc bị ẩn bởi thiết lập thanh menu trong
-   System Settings.
-2. Click biểu tượng và chọn **Start (first run sets up)** (khởi động; lần đầu sẽ tự thiết lập).
-   chillboizzrdp hỏi mật khẩu Mac của bạn, lưu nó trong login Keychain, và tự thiết lập để
-   khởi động khi bạn đăng nhập.
-3. macOS hỏi hai quyền. Bật **chillboizzrdp** ở cả hai mục trong
-   **System Settings › Privacy & Security**:
-   - **Screen Recording**: để hiển thị màn hình cho client;
-   - **Accessibility**: để chuyển bàn phím và chuột của client vào Mac.
+Mở **chillboizzrdp** từ Applications. Hướng dẫn cài đặt tự mở ở lần dùng đầu và khi thiếu
+quyền. Khi đã đủ quyền, mở lại app sẽ mở phần cài đặt Kết nối. Chọn **Không tự mở hướng dẫn cài
+đặt** để tắt lời nhắc mà vẫn giữ việc kiểm tra. **Hướng dẫn cài đặt…** luôn có trong menu trên
+thanh menu.
 
-   Controller sẽ đề nghị mở đúng trang. Sau khi cấp quyền, chọn **Restart** trong menu
-   của controller.
-4. Để nhận kết nối từ máy khác, mở **Cài đặt…** (Settings…), vào **Connection**, bật
-   **Allow connections from the network** (cho phép kết nối từ mạng), rồi click **Apply**.
-   (Nếu tắt, chỉ chính Mac này mới kết nối được.)
+![Hướng dẫn cài đặt: đã cho phép Ghi màn hình, còn thiếu Trợ năng](images/manual/setup-permissions.png)
 
-Từ giờ server tự khởi động mỗi khi bạn đăng nhập.
+1. Click **Khởi động server**. Controller lưu mật khẩu Mac của bạn trong login Keychain và đặt
+   server tự khởi động mỗi khi bạn đăng nhập.
+2. Click **Mở Cài đặt** cạnh **Ghi màn hình** (Screen Recording) để chia sẻ màn hình, rồi bật
+   **chillboizzrdp**. Nếu không thấy nó trong danh sách, kéo **chillboizzrdp.app** từ cửa sổ
+   hướng dẫn vào danh sách, hoặc bấm **+** để thêm. **Hiện trong Finder** chỉ ra app server.
+   Bản thân controller không cần quyền nào trong hai quyền này.
+3. Làm tương tự với **Trợ năng** (Accessibility) để dùng bàn phím và chuột từ xa.
+4. Quay lại cửa sổ hướng dẫn hoặc bấm **Kiểm tra lại**. Thao tác này kiểm tra cả hai quyền mà
+   không xin quyền và không làm gián đoạn kết nối. **Hỏi lại** xin lại một quyền còn thiếu và
+   mở đúng mục cài đặt của nó, kể cả khi macOS không còn hiện hộp thoại hỏi.
+5. **Đã cho phép, cần khởi động lại** nghĩa là macOS đã ghi nhận quyền nhưng server đang chạy
+   có thể vẫn chưa có quyền đó. Cứ để controller chạy: khi đủ cả hai quyền, nó yêu cầu server
+   khởi động lại (nếu cần) sau khi các kết nối và việc sắp xếp màn hình đang dở kết thúc.
+   **Khởi động lại bằng tay sẽ ngắt các client đang kết nối.**
+6. Để nhận kết nối từ máy khác, click **Cài đặt kết nối…**, bật **Allow connections from the
+   network** (cho phép kết nối từ mạng), rồi click **Apply**. Nếu tắt, chỉ chính Mac này mới
+   kết nối được.
+
+**Chưa kiểm tra** nghĩa là controller chưa nhận được báo cáo nào từ server đang chạy. **Chưa xác
+nhận** có thể là lần kiểm tra bị lỗi, hoặc phải đợi lần kết nối tới để xác minh việc chụp màn
+hình. Làm theo gợi ý trong cửa sổ hướng dẫn. Kiểm tra thụ động không bao giờ bắt đầu chụp màn hình.
+
+Trong lần thử khôi phục quyền Ghi màn hình (chỉ một lần), âm thanh tạm tắt cho tới khi server
+nhận được khung hình mới. Nếu thấy màn hình mà không nghe tiếng, hãy kết nối lại một lần sau khi
+hình đã hiện.
+
+Ở chế độ mirror, server vẫn nghe kết nối khi chưa có quyền Ghi màn hình. Nếu đăng nhập thành
+công mà client báo thiếu quyền (insufficient privileges), hãy kiểm tra quyền Ghi màn hình của
+**chillboizzrdp.app**. Thông báo trong mstsc có thể trông giống lỗi hạn chế đăng nhập tài khoản.
 
 > **Sau khi khởi động lại máy, phải có người đăng nhập thì mới kết nối được.** chillboizzrdp chạy
 > trong phiên người dùng của bạn, và phiên này chỉ tồn tại khi bạn đã đăng nhập. Để vào từ xa sau
@@ -110,13 +127,14 @@ Click biểu tượng trên thanh menu để mở menu của controller:
 | Mục | Chức năng |
 |---|---|
 | *chillboizzrdp — running (pid …)* | Trạng thái server; nếu server không khởi động được sẽ có cảnh báo bên dưới. |
-| **Cài đặt…** (Settings…) | Mở cửa sổ thiết lập. |
+| **Cài đặt…** (Settings…) | Mở phần cài đặt Kết nối, hoặc mở hướng dẫn cài đặt nếu còn thiếu quyền và lời nhắc đang bật. |
+| **Hướng dẫn cài đặt…** | Mở lại [hướng dẫn](#khởi-động-lần-đầu) để quản lý quyền. |
+| **Ngôn ngữ** | Đổi ngôn ngữ của controller ngay lập tức, kể cả khi đang có phiên từ xa; server vẫn chạy. |
 | **Start** / **Stop** / **Restart** | Bật hoặc tắt server. Lần Start đầu tiên sẽ thiết lập mọi thứ. |
 | **Re-enter Password…** | Hiện khi mật khẩu đã lưu không còn dùng được (ví dụ sau khi bạn đổi mật khẩu). |
 | **⬆︎ Đã có chillboizzRDP … — tải về…** | Hiện khi có bản phát hành chillboizzRDP mới hơn; mở trang tải về. Một mũi tên ↑ cũng hiện cạnh biểu tượng trên thanh menu. |
 | **Kiểm tra cập nhật ngay** | Kiểm tra ngay thay vì đợi lần kiểm tra hằng ngày. |
 | **Open Controller at Login** | Giữ biểu tượng trên thanh menu sau khi khởi động lại (bật mặc định). |
-| **Language / Ngôn ngữ** | Ngôn ngữ của controller: System (theo macOS), English hoặc Tiếng Việt. Controller khởi động lại để đổi; server vẫn chạy. |
 | **Quit Controller** | Đóng controller; server vẫn chạy. |
 
 Mỗi ngày lúc 08:00 (hoặc lần tới controller khởi động, nếu lúc đó Mac đang tắt), controller
@@ -124,6 +142,13 @@ hỏi GitHub bản phát hành chillboizzRDP mới nhất và so với phiên b�
 yêu cầu: không tải hay cài gì, không có gì kết nối vào được, và không dùng tài khoản hay token nào.
 Khi có bản mới, bạn nhận một tiếng báo, một thông báo và một hộp thoại, chỉ một lần; **Tải về** mở
 trang phát hành để lấy file DMG mới. Khi không có bản mới thì không hiện gì cả. Muốn tắt kiểm tra hằng ngày, bỏ tích **Check for updates daily** trong Advanced.
+
+Chọn **Ngôn ngữ** từ thanh menu hoặc dùng biểu tượng quả địa cầu ở thanh bên của cửa sổ cài đặt.
+**Theo hệ thống** dùng ngôn ngữ ưu tiên của máy Mac, không khớp thì dùng tiếng Anh. Bạn cũng có
+thể chọn **English**, **Tiếng Việt**, **简体中文**, **繁體中文** hoặc **日本語**. Controller nhớ lựa
+chọn của bạn và cập nhật các cửa sổ đang mở, kể cả hướng dẫn cài đặt, mà không mất các thay đổi
+chưa áp dụng và không đổi bố cục bàn phím của phiên từ xa. Ngôn ngữ của hộp thoại hệ thống do macOS
+quyết định.
 
 Cửa sổ thiết lập có năm mục. Đổi những gì bạn cần rồi click **Apply**: server khởi động lại với
 thiết lập mới, nên client đang kết nối sẽ bị ngắt một lúc. **Revert** huỷ các thay đổi chưa áp dụng.
@@ -170,6 +195,11 @@ hiện cả bitrate video, tốc độ khung hình và độ trễ mạng.
   Để che màn hình Mac, chọn *Blank (lockable)*: nó phủ đen ngay khi bạn kết nối. *Detach* nhờ macOS
   tắt màn hình, mất khoảng 10 giây lúc kết nối và lúc rời đi. Phiên của bạn hiện ra nhanh như nhau,
   nhưng những gì chờ kết nối (dời cửa sổ sang, mở khoá Mac) sẽ chậm hơn khoảng 10 giây.
+
+  Các chế độ này chỉ che màn hình khi có người đang kết nối. Khi client cuối cùng rời đi, màn hình
+  hiện lại và có thể thấy các cửa sổ của phiên: trên MacBook không có màn hình ngoài, màn hình từ xa
+  *chính là* desktop của Mac, còn ở các máy khác, cửa sổ quay về nếu bật *Move windows to the remote
+  session*. Nếu không muốn người ngồi ở máy Mac thấy chúng, hãy bật **Lock while away** bên dưới.
 - **Privacy while connected**: **Turn On Privacy Mode** bật mọi công tắc riêng tư cùng lúc (xem lại
   rồi bấm Apply). *Block the Mac's own keyboard and mouse* bỏ qua phím gõ, click, cuộn và thao tác
   vuốt từ bàn phím và trackpad của chính Mac, liền máy hay cắm ngoài, khi bạn đang kết nối (con
@@ -207,6 +237,8 @@ client khác một desktop bình thường (xem [Cấu hình](configuration.md))
   trên Mac. Terminal được để nguyên, nên Ctrl+C ở đó vẫn dừng chương trình; hãy thêm các ứng dụng
   có terminal tích hợp (như VS Code) vào danh sách ngoại lệ.
 - **Reverse scroll direction**: nếu cuộn bị ngược chiều.
+- **Cursor pointer scale**: phóng to con trỏ gửi sang client (giữ đúng điểm click) khi client phóng
+  to desktop có độ phân giải cố định nhưng vẫn vẽ con trỏ theo pixel thiết bị 1:1.
 - **App switching**: Option+Tab để chuyển ứng dụng (cho client không chuyển phím Windows), Option+Q
   để thoát, bộ chuyển ứng dụng trên màn hình, và bỏ thu nhỏ khi dùng Cmd+Tab.
 - **Check for updates daily** (bật sẵn): mỗi ngày app hỏi GitHub một lần xem đã có phiên bản mới
@@ -222,8 +254,9 @@ client khác một desktop bình thường (xem [Cấu hình](configuration.md))
   (tiếng Anh).
 - **Extra flags**, **Edit config.env directly…**, **Open Logs**: cho các thiết lập không có trong
   cửa sổ, và để khắc phục sự cố (xem [Cấu hình](configuration.md) cho mọi tuỳ chọn).
-- **Permissions**: chillboizzrdp đã có quyền Screen Recording và Accessibility chưa, kèm nút mở
-  đúng trang System Settings.
+- **Quyền** (Permissions): trạng thái quyền Ghi màn hình và Trợ năng do server báo. **Làm mới
+  trạng thái** kiểm tra lại mà không hỏi quyền. **Hướng dẫn cài đặt…** mở
+  [các bước hướng dẫn](#khởi-động-lần-đầu) và biểu tượng app để kéo vào Cài đặt hệ thống.
 
 ## Các cấu hình thường dùng
 
@@ -307,6 +340,11 @@ Ghi chú:
   [FreeRDP#14489](https://github.com/FreeRDP/FreeRDP/issues/14489), đã sửa trong các bản FreeRDP
   sau 3.34.1; với các bản đó `/microphone` thường là được). macOS cũng hỏi một lần xem ứng dụng
   khởi chạy FreeRDP (ví dụ Terminal) có được dùng micro không.
+  Để "chillboizzrdp Microphone" không chiếm chỗ trong danh sách thiết bị khi không ai kết nối,
+  bật **Chỉ hiện "chillboizzrdp Microphone" khi có phiên kết nối** (Cài đặt › Đa phương tiện ›
+  Micrô). Có hiệu lực ngay: thiết bị hiện khi client chia sẻ micro, vẫn còn khi một app đang ghi
+  âm từ nó, và biến mất vài giây sau khi cả hai kết thúc. App nào chỉ đọc danh sách thiết bị lúc
+  mở có thể cần chọn lại thiết bị giữa cuộc gọi.
 - **Webcam**: sau **Enable chillboizzrdp Camera…**, macOS yêu cầu bạn cho phép: **System Settings ›
   Privacy & Security**, "System software from … was blocked", **Allow**.
 - **Smart card**: macOS chỉ nạp handler khi một thiết bị USB cụ thể được cắm vào, nên Mac không
@@ -391,6 +429,7 @@ mật khẩu và quyền của bạn được giữ nguyên. Nếu macOS chặn 
 
 ---
 
-*Ảnh chụp màn hình do chính controller vẽ:
-`chillboizzrdptray --render-screenshots docs/vi/images/manual --lang vi` (từ `gui/.build/release/`) tạo lại chúng
-sau khi cửa sổ thiết lập thay đổi.*
+*Ảnh chụp màn hình do chính controller vẽ. Cửa sổ thiết lập:
+`chillboizzrdptray --render-screenshots docs/vi/images/manual --lang vi`; hướng dẫn cài đặt:
+`chillboizzrdptray --render-setup <thư mục> --lang vi` rồi chép `setup-permissions.png` vào
+`docs/vi/images/manual` (chạy từ `gui/.build/release/`).*

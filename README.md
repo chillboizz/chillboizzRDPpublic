@@ -46,15 +46,16 @@ so you can reach your Mac from anywhere without opening ports on your router.
    be opened because it isn't signed by Apple. Then:
    - open **System Settings → Privacy & Security**;
    - scroll down, click **Open Anyway**, and enter your Mac password if asked.
-4. A **small display icon** appears in the menu bar (top right of the screen, near the clock).
-   Click it and choose **Start (first run sets up)**.
+4. The **setup guide** opens (later you can reopen it from the small display icon in the menu bar,
+   near the clock: **Setup Guide…**). Click **Start Server**.
 5. Enter your **Mac sign-in password** when asked. It's kept safely in the Mac's Keychain and
    never sent anywhere.
-6. macOS asks for two permissions. In **System Settings → Privacy & Security**, turn on
-   **chillboizzrdp** under both:
+6. In the guide, click **Open Settings** next to each permission and turn on **chillboizzrdp**:
    - **Screen Recording**: to send the screen;
    - **Accessibility**: to receive the remote keyboard and mouse.
-7. Click the menu-bar icon again and choose **Restart**, so the app picks up those permissions.
+
+   If **chillboizzrdp** isn't in the list, drag the app icon from the guide into it. The server
+   restarts by itself to use the new permissions once nobody is connected.
 
 ### Step 2: Allow connections from other devices
 
@@ -197,9 +198,61 @@ To check a download, compare its SHA-256 with the `.sha256` file next to it:
 
 ## Version history
 
-Your version is on the second line of the menu-bar menu ("Version 1.5.0"). To update, install the
+Your version is on the second line of the menu-bar menu ("Version 1.7.0"). To update, install the
 new app over the old one: your settings and password stay, and so do the macOS permissions if
 both were signed with the same certificate.
+
+### 1.7.0 (2026-12-18)
+
+Recommended: a security fix for the local relay socket, a server that restarts itself if it ever
+gets stuck, and the controller in more languages.
+
+- **New:** the controller in Simplified Chinese, Traditional Chinese and Japanese besides English
+  and Vietnamese. Pick it from the menu → **Language** or the globe in Settings; it switches at
+  once, without restarting the controller. A language you chose before is kept.
+- **New:** *Cursor pointer scale* in Settings → Advanced, to enlarge the pointer for a client
+  that upscales the desktop but draws the pointer small.
+- **New:** in the app switcher's on-screen list, hover an icon to select it and click it to
+  switch.
+- **Faster:** with the on-screen app switcher, Tab only moves the highlight and the app switches
+  when you let go, as on a Mac. A slow or hung app no longer freezes the keyboard and mouse while
+  switching, using Cmd+\` or opening Spotlight.
+- **Fix:** if the server ever gets stuck, it now restarts by itself within about a minute and
+  saves a diagnostic file in `~/Library/Logs`. With Lock while away on, it locks the Mac first.
+- **Security:** with the local relay socket on, a relayed connection that names 127.0.0.1 as its
+  client no longer skips the sign-in rate limit and lockout.
+- **Fix:** some clients couldn't sign in ("Read NTLM signature is invalid"); the sign-in token is
+  also parsed more strictly.
+- **Fix:** less wasted work while sound is playing (the audio capture no longer captures full-size
+  video).
+- **Fix:** long explanations in Settings are shown in full instead of cut off after one line.
+
+### 1.6.0 (2026-12-15)
+
+Recommended: fixes silent sessions and a picture that stayed blocky for a long time, and adds a
+setup guide for the macOS permissions.
+
+- **New:** a setup guide for Screen Recording and Accessibility. It opens on first use and
+  whenever a permission goes missing, shows whether each one is granted, opens the right System
+  Settings pane, and lets you drag the app into the list. Once both are granted, the server
+  restarts by itself as soon as nobody is connected. Reopen it from the menu → **Setup Guide…**.
+  The server now also starts listening before Screen Recording is granted: a client can sign in
+  and is then refused with "insufficient privileges" until the permission is on.
+- **New:** *Show “chillboizzrdp Microphone” only during a session* (Settings → Media →
+  Microphone, off by default). The device is listed only while a client shares its microphone or
+  an app still records from it. Update the microphone driver in the same place to get it.
+- **Fix:** no sound on some connections. After the virtual display was resized, the audio capture
+  could deliver only silence for the whole session while the Mac was playing sound; it is now
+  rebuilt when that happens.
+- **Fix:** with adaptive bitrate, the picture could stay blocky for a long time after a congestion
+  episode (the climb back crawled all the way to the ceiling). It now recovers in seconds.
+- **Fix:** sharp picture on iPhone and other small clients that don't use H.264.
+- **Fix:** Alt+Tab or Cmd+Tab to Finder with no window open brings Finder forward; Cmd+` no longer
+  stops on Finder's desktop.
+- **Log:** a warning when the RDP client stops answering clipboard requests (seen with Windows App
+  for macOS). Clipboard behaviour is unchanged.
+- **Security:** dependency update (`p521` 0.14.1) for RUSTSEC-2026-0662; chillboizzRDP signs nothing
+  with P-521 keys, so it isn't expected to be affected.
 
 ### 1.5.0 (2026-12-09)
 

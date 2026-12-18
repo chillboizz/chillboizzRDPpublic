@@ -45,16 +45,17 @@ toàn, để bạn kết nối vào Mac từ bất cứ đâu mà không cần m
    được Apple ký. Khi đó:
    - mở **System Settings (Cài đặt hệ thống) → Privacy & Security (Quyền riêng tư & Bảo mật)**;
    - kéo xuống dưới, bấm **Open Anyway (Vẫn mở)**, rồi nhập mật khẩu Mac nếu được hỏi.
-4. Trên thanh menu (góc trên bên phải màn hình, gần đồng hồ) xuất hiện một **biểu tượng màn hình
-   nhỏ**. Bấm vào nó, chọn **Bắt đầu (lần đầu sẽ thiết lập)** (giao diện tiếng Anh: *Start (first
-   run sets up)*).
+4. Cửa sổ **hướng dẫn cài đặt** hiện ra (sau này mở lại được từ biểu tượng màn hình nhỏ trên thanh
+   menu, gần đồng hồ: **Hướng dẫn cài đặt…**). Bấm **Khởi động server** (*Start Server*).
 5. Nhập **mật khẩu đăng nhập Mac** của bạn khi được hỏi. Mật khẩu được lưu an toàn trong Keychain
    của Mac, không gửi đi đâu.
-6. macOS sẽ xin hai quyền. Vào **System Settings → Privacy & Security** và bật **chillboizzrdp** ở
-   cả hai mục:
-   - **Screen Recording (Ghi màn hình)**: để gửi hình ảnh màn hình;
-   - **Accessibility (Trợ năng)**: để nhận bàn phím và chuột từ xa.
-7. Bấm lại biểu tượng trên thanh menu, chọn **Khởi động lại** (*Restart*) để app dùng các quyền vừa cấp.
+6. Trong cửa sổ hướng dẫn, bấm **Mở Cài đặt** (*Open Settings*) cạnh từng quyền và bật
+   **chillboizzrdp**:
+   - **Ghi màn hình** (*Screen Recording*): để gửi hình ảnh màn hình;
+   - **Trợ năng** (*Accessibility*): để nhận bàn phím và chuột từ xa.
+
+   Nếu không thấy **chillboizzrdp** trong danh sách, kéo biểu tượng app từ cửa sổ hướng dẫn vào.
+   Server tự khởi động lại để dùng quyền mới khi không còn ai kết nối.
 
 ### Bước 2: Cho phép kết nối từ máy khác
 
@@ -199,9 +200,61 @@ có cập nhật hay không.
 
 ## Lịch sử phiên bản
 
-Phiên bản bạn đang dùng nằm ở dòng thứ hai của menu trên thanh menu ("Phiên bản 1.5.0"). Để cập
+Phiên bản bạn đang dùng nằm ở dòng thứ hai của menu trên thanh menu ("Phiên bản 1.7.0"). Để cập
 nhật, cài app mới đè lên app cũ: thiết lập và mật khẩu được giữ nguyên, và quyền macOS cũng vậy nếu
 hai bản được ký bằng cùng một chứng chỉ.
+
+### 1.7.0 (2026-12-18)
+
+Nên cập nhật: vá bảo mật cho relay socket cục bộ, server tự khởi động lại nếu bị treo, và
+controller có thêm ngôn ngữ.
+
+- **Mới:** controller có thêm tiếng Trung giản thể, tiếng Trung phồn thể và tiếng Nhật, bên cạnh
+  tiếng Anh và tiếng Việt. Chọn trong menu → **Ngôn ngữ** hoặc biểu tượng quả địa cầu trong cửa sổ
+  cài đặt; đổi ngay, không cần khởi động lại controller. Ngôn ngữ bạn đã chọn trước đây được giữ.
+- **Mới:** *Cursor pointer scale* trong Cài đặt → Advanced, để phóng to con trỏ cho client phóng to
+  desktop nhưng vẽ con trỏ nhỏ.
+- **Mới:** trong danh sách chuyển app trên màn hình, rê chuột lên biểu tượng để chọn, click để
+  chuyển.
+- **Nhanh hơn:** khi bật danh sách chuyển app trên màn hình, nhấn Tab chỉ dời vùng chọn, app chỉ
+  chuyển khi bạn nhả phím, giống trên Mac. App chạy chậm hoặc bị treo không còn làm đứng bàn phím
+  và chuột khi chuyển app, khi dùng Cmd+\` hay khi mở Spotlight.
+- **Sửa lỗi:** nếu server bị treo, giờ nó tự khởi động lại trong khoảng một phút và lưu một file
+  chẩn đoán trong `~/Library/Logs`. Nếu bật Lock while away, Mac được khoá trước.
+- **Bảo mật:** khi bật relay socket cục bộ, kết nối qua relay khai client là 127.0.0.1 không còn
+  được bỏ qua giới hạn số lần đăng nhập và cơ chế khoá.
+- **Sửa lỗi:** một số client không đăng nhập được ("Read NTLM signature is invalid"); token đăng
+  nhập cũng được kiểm tra chặt hơn.
+- **Sửa lỗi:** đỡ tốn tài nguyên khi đang phát âm thanh (luồng thu âm không còn thu kèm video kích
+  thước đầy đủ).
+- **Sửa lỗi:** phần giải thích dài trong cửa sổ cài đặt hiện đầy đủ, không còn bị cắt sau một dòng.
+
+### 1.6.0 (2026-12-15)
+
+Nên cập nhật: sửa lỗi mất tiếng và lỗi hình bị vỡ khối rất lâu, thêm cửa sổ hướng dẫn cấp quyền
+macOS.
+
+- **Mới:** cửa sổ hướng dẫn cấp quyền Ghi màn hình và Trợ năng. Cửa sổ tự mở ở lần dùng đầu và
+  mỗi khi thiếu quyền, cho biết quyền nào đã có, mở đúng mục trong Cài đặt hệ thống, và cho phép
+  kéo app vào danh sách. Khi đủ cả hai quyền, server tự khởi động lại ngay khi không còn ai kết
+  nối. Mở lại từ menu → **Hướng dẫn cài đặt…**. Server giờ cũng nghe kết nối ngay cả khi chưa có
+  quyền Ghi màn hình: client đăng nhập được nhưng sau đó bị từ chối với lỗi "insufficient
+  privileges" cho tới khi bật quyền.
+- **Mới:** *Chỉ hiện “chillboizzrdp Microphone” khi có phiên kết nối* (Cài đặt → Đa phương tiện →
+  Micrô, mặc định tắt). Thiết bị chỉ hiện khi client chia sẻ micro, hoặc khi còn app đang ghi âm
+  từ nó. Cần cập nhật driver micro ở cùng chỗ đó để có tuỳ chọn này.
+- **Sửa lỗi:** mất tiếng ở một số kết nối. Sau khi màn hình ảo đổi kích thước, luồng thu âm có thể
+  chỉ trả về im lặng suốt phiên dù Mac vẫn đang phát tiếng; giờ app tự dựng lại luồng khi gặp
+  trường hợp này.
+- **Sửa lỗi:** khi bật bitrate thích ứng, hình có thể bị vỡ khối rất lâu sau một lần nghẽn mạng
+  (bitrate tăng lại quá chậm). Giờ hình hồi phục trong vài giây.
+- **Sửa lỗi:** hình nét hơn trên iPhone và các client nhỏ không dùng H.264.
+- **Sửa lỗi:** Alt+Tab hoặc Cmd+Tab sang Finder khi không mở cửa sổ nào giờ đưa Finder lên trước;
+  Cmd+` không còn dừng ở màn hình desktop của Finder.
+- **Log:** có cảnh báo khi client RDP ngừng trả lời yêu cầu clipboard (gặp với Windows App cho
+  macOS). Clipboard vẫn hoạt động như cũ.
+- **Bảo mật:** cập nhật thư viện (`p521` 0.14.1) theo RUSTSEC-2026-0662; chillboizzRDP không ký gì
+  bằng khoá P-521 nên không bị ảnh hưởng.
 
 ### 1.5.0 (2026-12-09)
 

@@ -44,24 +44,41 @@ settings. Opening the app opens the controller.
 
 ## First start
 
-1. Open **chillboizzrdp** from Applications. It's a menu-bar app, so nothing appears in the
-   Dock; look for a small **display icon** in the menu bar (dimmed while the server is stopped).
-   If you can't see it, it may be hidden behind the notch or by the menu bar settings in
-   System Settings.
-2. Click the icon and choose **Start (first run sets up)**. chillboizzrdp asks for your Mac password,
-   keeps it in your login Keychain, and sets itself to start when you log in.
-3. macOS asks for two permissions. Turn on **chillboizzrdp** under both, in
-   **System Settings › Privacy & Security**:
-   - **Screen Recording**: to show your screen to the client;
-   - **Accessibility**: to pass on the client's keyboard and mouse.
+Open **chillboizzrdp** from Applications. The guide opens on first use and when
+permissions go missing. With access ready, reopening the app opens Connection settings.
+Select **Don’t show the setup guide automatically** to hide reminders without disabling
+checks. **Setup Guide…** remains available from the menu bar.
 
-   The controller offers to open the right page. After granting them, choose **Restart** in the
-   controller's menu.
-4. To accept connections from other computers, open **Settings…**, go to **Connection**, turn
-   on **Allow connections from the network**, and click **Apply**. (Off, only this Mac itself can
-   connect.)
+![Setup guide with Screen Recording allowed and Accessibility still needed](images/manual/setup-permissions.png)
 
-The server now starts by itself whenever you log in.
+1. Click **Start Server**. The controller saves your Mac password in your login Keychain and
+   sets the server to start whenever you log in.
+2. Click **Open Settings** beside **Screen Recording** to share the desktop. Turn on **chillboizzrdp**.
+   If it's missing, drag **chillboizzrdp.app** from the guide into the list or use **+** to add it.
+   **Show in Finder** reveals the server app. The controller itself needs neither permission.
+3. Repeat for **Accessibility** so you can use the remote keyboard and mouse.
+4. Return to the guide or click **Recheck**. This checks both permissions without requesting
+   access or interrupting a connection. **Ask Again** requests one missing permission and opens
+   its settings pane even if macOS no longer shows a prompt.
+5. **Allowed, restart required** means macOS has recorded the grant but the running server
+   may still lack access. Keep the controller running. When both permissions are granted,
+   it asks the server to restart if needed after connections and pending display work end.
+   **Manual restarts disconnect active clients.**
+6. To accept connections from other computers, click **Connection Settings…**, turn on
+   **Allow connections from the network**, and click **Apply**. With this option off, only
+   this Mac can connect.
+
+**Unchecked** means the controller has no report from the running server. **Unconfirmed**
+can mean a check failed or the next connection needs to verify capture. Follow the hint
+in the guide. A passive check never starts a capture.
+
+During a one-time Screen Recording recovery attempt, audio capture stays off until
+the server receives a fresh video frame. If you see the desktop but hear no sound,
+reconnect once after the picture appears.
+
+In mirror mode the server can listen without Screen Recording. If authentication succeeds
+but the client reports insufficient privileges, check Screen Recording for **chillboizzrdp.app**.
+The message in mstsc may look like an account login restriction.
 
 > **After a reboot, someone has to log in before you can connect.** chillboizzrdp runs inside your user
 > session, which only exists once you've logged in. To get in remotely after a reboot, log in
@@ -108,13 +125,14 @@ Click the menu-bar icon for the controller's menu:
 | Item | What it does |
 |---|---|
 | *chillboizzrdp — running (pid …)* | The server's state; a warning appears below it if the server can't start. |
-| **Settings…** | Opens the settings window. |
+| **Settings…** | Opens Connection settings, or the guide if access is missing and reminders are enabled. |
+| **Setup Guide…** | Reopens the [guide](#first-start) to manage permissions. |
+| **Language** | Changes the controller's language at once, even during a remote session; the server keeps running. |
 | **Start** / **Stop** / **Restart** | Starts or stops the server. The first Start sets everything up. |
 | **Re-enter Password…** | Shown if the stored password no longer works (for example after you changed it). |
 | **⬆︎ chillboizzRDP … is available — download…** | Shown when a newer chillboizzRDP release is out; opens its download page. A ↑ also appears next to the menu-bar icon. |
 | **Check for Updates Now** | Runs that check now instead of waiting for the daily one. |
 | **Open Controller at Login** | Keeps the icon in the menu bar after a restart (on by default). |
-| **Language / Ngôn ngữ** | The controller's language: System (follows macOS), English or Tiếng Việt. The controller restarts to switch; the server keeps running. |
 | **Quit Controller** | Closes the controller; the server keeps running. |
 
 Every day at 08:00 (or the next time the controller starts, if the Mac was off then) the
@@ -122,6 +140,13 @@ controller asks GitHub for the latest chillboizzRDP release and compares it with
 only sends that one request: nothing is downloaded or installed, nothing can connect in, and no
 account or token is used. When a newer release appears you get a sound, a notification and a
 dialog once; **Download** opens the release page, where you get the new DMG. When there is no new release, nothing is shown. To turn the daily check off, untick **Check for updates daily** in Advanced.
+
+Choose **Language** from the menu bar or use the globe in the settings sidebar.
+**System Default** follows your Mac’s preferred languages and falls back to English.
+You can also select **English**, **Tiếng Việt**, **简体中文**, **繁體中文** or **日本語**.
+The controller remembers your choice and updates open windows, including the
+setup guide, without losing unsaved edits or changing your remote keyboard layout.
+macOS controls the language of system dialogs.
 
 The settings window has five sections. Change what you need and click **Apply**: the server
 restarts with the new settings, which drops a connected client for a moment. **Revert** undoes
@@ -170,6 +195,12 @@ bitrate, frame rate and network delay.
   *Detach* asks macOS to switch the screen off, which takes about 10 seconds when you connect and
   again when you leave. Your session shows up as quickly either way, but anything that waits for the
   connection (moving your windows over, unlocking the Mac) comes about 10 seconds later.
+
+  These modes cover the screen only while someone is connected. When the last client leaves, the
+  screen comes back, and it can show windows from the session: on a MacBook with no external
+  monitor the remote display *is* the Mac's desktop, and elsewhere the windows come back if *Move
+  windows to the remote session* is on. If nobody at the Mac should see them, turn on **Lock while
+  away** below.
 - **Privacy while connected**: **Turn On Privacy Mode** sets every privacy switch at once (review,
   then Apply). *Block the Mac's own keyboard and mouse* ignores keystrokes, clicks, scrolling and
   gestures from the Mac's own keyboard and trackpad, built-in or external, while you're connected
@@ -208,6 +239,8 @@ clients a normal one (see [Configuration](configuration.md)).
   Terminals are left alone, so Ctrl+C still stops a program there; add apps with an embedded
   terminal (such as VS Code) to the exception list.
 - **Reverse scroll direction**: if scrolling comes out backwards.
+- **Cursor pointer scale**: enlarges the forwarded cursor (with an exact hotspot) when a client
+  upscales a fixed desktop resolution while drawing the pointer at 1:1 device pixels.
 - **App switching**: Option+Tab to switch apps (for clients that don't pass the Windows key), Option+Q
   to quit, an on-screen app switcher, and un-minimizing with Cmd+Tab.
 - **Check for updates daily** (on by default): once a day the app asks GitHub whether a newer
@@ -224,8 +257,9 @@ clients a normal one (see [Configuration](configuration.md)).
   The local relay socket.
 - **Extra flags**, **Edit config.env directly…**, **Open Logs**: for settings not in the window,
   and for troubleshooting (see [Configuration](configuration.md) for every option).
-- **Permissions**: whether chillboizzrdp has Screen Recording and Accessibility, with buttons to the right
-  System Settings pages.
+- **Permissions** shows the server's Screen Recording and Accessibility status.
+  **Refresh status** checks again without prompting. **Setup Guide…** opens the
+  [step-by-step instructions](#first-start) and the app icon you can drag into System Settings.
 
 ## Common setups
 
@@ -303,6 +337,11 @@ Notes:
   [FreeRDP#14489](https://github.com/FreeRDP/FreeRDP/issues/14489), fixed in FreeRDP releases after
   3.34.1; with such a release plain `/microphone` works). macOS also asks once whether
   the app that started FreeRDP (e.g. Terminal) may use the microphone.
+  To keep "chillboizzrdp Microphone" out of the device lists when nobody is connected, turn on **Show
+  "chillboizzrdp Microphone" only during a session** (Settings › Media › Microphone). It takes effect at
+  once: the device then appears while a client shares its microphone, stays while an app is still
+  recording from it, and goes away a few seconds after both end. An app that reads its device list
+  only when it starts may need the device picked again during a call.
 - **Webcam**: after **Enable chillboizzrdp Camera…**, macOS asks you to allow it: **System Settings ›
   Privacy & Security**, "System software from … was blocked", **Allow**.
 - **Smart card**: macOS only loads the handler when a particular USB device is plugged in, so an
@@ -389,6 +428,7 @@ version, click **Open Anyway** again.
 
 ---
 
-*The screenshots are drawn by the controller itself:
-`chillboizzrdptray --render-screenshots docs/images/manual` (from `gui/.build/release/`) regenerates them
-after a change to the settings window.*
+*The screenshots are drawn by the controller itself. Settings window:
+`chillboizzrdptray --render-screenshots docs/images/manual`; setup guide:
+`chillboizzrdptray --render-setup <dir>`, then copy `setup-permissions.png` into
+`docs/images/manual` (run from `gui/.build/release/`).*
