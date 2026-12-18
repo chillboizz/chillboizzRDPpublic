@@ -198,9 +198,18 @@ To check a download, compare its SHA-256 with the `.sha256` file next to it:
 
 ## Version history
 
-Your version is on the second line of the menu-bar menu ("Version 1.7.1"). To update, install the
+Your version is on the second line of the menu-bar menu ("Version 1.7.2"). To update, install the
 new app over the old one: your settings and password stay, and so do the macOS permissions if
 both were signed with the same certificate.
+
+### 1.7.2 (2026-12-18)
+
+Recommended if you set `PARK_VIRTUAL_DISPLAY=1` in config.env.
+
+- **Fixed:** with `PARK_VIRTUAL_DISPLAY=1` in config.env, the pointer could slip through the
+  top-left corner of the leftmost screen onto the parked display, where nobody sees it: no pointer
+  on screen, and clicks that only worked now and then. While nobody is connected, it is now moved
+  straight back.
 
 ### 1.7.1 (2026-12-18)
 

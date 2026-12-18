@@ -200,9 +200,17 @@ có cập nhật hay không.
 
 ## Lịch sử phiên bản
 
-Phiên bản bạn đang dùng nằm ở dòng thứ hai của menu trên thanh menu ("Phiên bản 1.7.1"). Để cập
+Phiên bản bạn đang dùng nằm ở dòng thứ hai của menu trên thanh menu ("Phiên bản 1.7.2"). Để cập
 nhật, cài app mới đè lên app cũ: thiết lập và mật khẩu được giữ nguyên, và quyền macOS cũng vậy nếu
 hai bản được ký bằng cùng một chứng chỉ.
+
+### 1.7.2 (2026-12-18)
+
+Nên cập nhật nếu bạn đặt `PARK_VIRTUAL_DISPLAY=1` trong config.env.
+
+- **Sửa:** khi đặt `PARK_VIRTUAL_DISPLAY=1` trong config.env, con trỏ có thể lọt qua góc trên trái
+  của màn hình ngoài cùng bên trái sang màn hình ảo đang cất, nơi không ai nhìn thấy: mất con trỏ
+  trên màn hình, bấm lúc được lúc không. Giờ khi không có ai kết nối, con trỏ được đưa về ngay.
 
 ### 1.7.1 (2026-12-18)
 
