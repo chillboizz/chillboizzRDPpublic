@@ -198,9 +198,23 @@ To check a download, compare its SHA-256 with the `.sha256` file next to it:
 
 ## Version history
 
-Your version is on the second line of the menu-bar menu ("Version 1.7.0"). To update, install the
+Your version is on the second line of the menu-bar menu ("Version 1.7.1"). To update, install the
 new app over the old one: your settings and password stay, and so do the macOS permissions if
 both were signed with the same certificate.
+
+### 1.7.1 (2026-12-18)
+
+Recommended if you use Privacy Mode with *Move windows to the remote session while connected*
+on (the Privacy Mode preset turns it on).
+
+- **Fixed:** after a session, windows went back to the top-left of the main display at the
+  client's size instead of where they were. When the Mac was locked at connect, the layout was
+  read after the unlock, by which time the session had already moved the displays. It is now
+  read from the window server's list while the Mac is still locked.
+- **Fixed:** the Mac's displays could come back in a different arrangement after a session that
+  started at a new size (another device, or the phone turned). The virtual display was made the
+  main display before the shield went up, so the shield remembered the moved arrangement as the
+  one to restore.
 
 ### 1.7.0 (2026-12-18)
 

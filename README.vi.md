@@ -200,9 +200,22 @@ có cập nhật hay không.
 
 ## Lịch sử phiên bản
 
-Phiên bản bạn đang dùng nằm ở dòng thứ hai của menu trên thanh menu ("Phiên bản 1.7.0"). Để cập
+Phiên bản bạn đang dùng nằm ở dòng thứ hai của menu trên thanh menu ("Phiên bản 1.7.1"). Để cập
 nhật, cài app mới đè lên app cũ: thiết lập và mật khẩu được giữ nguyên, và quyền macOS cũng vậy nếu
 hai bản được ký bằng cùng một chứng chỉ.
+
+### 1.7.1 (2026-12-18)
+
+Nên cập nhật nếu bạn dùng Privacy Mode và bật *Chuyển cửa sổ sang phiên từ xa khi đang kết nối*
+(preset Privacy Mode bật sẵn mục này).
+
+- **Sửa:** sau một phiên, cửa sổ bị dồn về góc trên trái màn hình chính với kích thước của client
+  thay vì về chỗ cũ. Khi Mac đang khoá lúc kết nối, vị trí cửa sổ được đọc sau khi mở khoá, lúc
+  đó phiên đã dời các màn hình đi rồi. Giờ vị trí được đọc từ danh sách cửa sổ của window server
+  ngay khi Mac còn khoá.
+- **Sửa:** sau một phiên bắt đầu ở kích thước mới (thiết bị khác, hoặc xoay điện thoại), các màn
+  hình của Mac có thể bị xếp lại khác đi. Màn hình ảo được đặt làm màn hình chính trước khi lớp
+  che được dựng, nên lớp che ghi nhớ sai bố trí cần khôi phục.
 
 ### 1.7.0 (2026-12-18)
 
