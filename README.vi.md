@@ -200,9 +200,28 @@ có cập nhật hay không.
 
 ## Lịch sử phiên bản
 
-Phiên bản bạn đang dùng nằm ở dòng thứ hai của menu trên thanh menu ("Phiên bản 1.7.2"). Để cập
+Phiên bản bạn đang dùng nằm ở dòng thứ hai của menu trên thanh menu ("Phiên bản 1.7.3"). Để cập
 nhật, cài app mới đè lên app cũ: thiết lập và mật khẩu được giữ nguyên, và quyền macOS cũng vậy nếu
 hai bản được ký bằng cùng một chứng chỉ.
+
+### 1.7.3 (2026-12-22)
+
+Nên cập nhật nếu bạn kết nối bằng `mstsc` hoặc đặt `PARK_VIRTUAL_DISPLAY=1`; không bắt buộc với người
+khác. Dựa trên upstream v0.19.3.
+
+- **Sửa:** khi đặt `PARK_VIRTUAL_DISPLAY=1` trong config.env, bật hoặc tắt một màn hình lúc không có ai
+  kết nối làm màn hình ảo nằm lại chỗ cũ, có khi sát ngay cạnh một màn hình khác, cho tới khi khởi động
+  lại server. Giờ nó tự về góc sau vài giây.
+- **Sửa (nhiều khả năng):** `mstsc` bị ngắt phiên ("protocol error") một lúc sau khi kéo cửa sổ sang màn
+  hình khác hoặc đổi kích thước.
+- **Sửa:** một thiết lập có cả trong config.env lẫn *Cờ bổ sung* làm server không khởi động được. Giờ giá
+  trị cuối cùng được dùng.
+- Server và controller đọc config.env giống nhau: ghi chú sau giá trị (`KEY=1  # ghi chú`) và kiểu xuống
+  dòng của Windows đều đọc được, còn tên hoặc giá trị gõ sai được báo trong `chillboizzrdp.log` lúc khởi động.
+- Controller theo đúng `PASSWORD_FILE` và `USERNAME`: báo khi mật khẩu trong file đó sai, thay vì hỏi mật
+  khẩu trong Keychain.
+- Sau khi phiên đổi kích thước, bitrate tự điều chỉnh bắt đầu lại từ mức bạn đã đặt, không giữ mức thấp
+  còn lại từ trước.
 
 ### 1.7.2 (2026-12-18)
 

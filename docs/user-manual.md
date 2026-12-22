@@ -129,7 +129,7 @@ Click the menu-bar icon for the controller's menu:
 | **Setup Guide…** | Reopens the [guide](#first-start) to manage permissions. |
 | **Language** | Changes the controller's language at once, even during a remote session; the server keeps running. |
 | **Start** / **Stop** / **Restart** | Starts or stops the server. The first Start sets everything up. |
-| **Re-enter Password…** | Shown if the stored password no longer works (for example after you changed it). |
+| **Re-enter Password…** | Shown if the stored password no longer works (for example after you changed it). With a password file (`PASSWORD_FILE`) the menu says so instead: fix the file and the server reads it again. |
 | **⬆︎ chillboizzRDP … is available — download…** | Shown when a newer chillboizzRDP release is out; opens its download page. A ↑ also appears next to the menu-bar icon. |
 | **Check for Updates Now** | Runs that check now instead of waiting for the daily one. |
 | **Open Controller at Login** | Keeps the icon in the menu bar after a restart (on by default). |
@@ -168,6 +168,8 @@ bitrate, frame rate and network delay.
 - **Report connection quality to the client**: lets Windows clients show the real connection
   quality instead of warning "Your network might be slow". Leave it on.
 - **Change Account Password…**: update the stored password after you change your Mac password.
+  With `PASSWORD_FILE` in `config.env` the server reads the password from that file instead,
+  and this section shows the file rather than the button.
 - **Set Up Remote Desktop preset**: one click for the typical unattended setup (a virtual display,
   the Mac's own screen switched off while connected, H.264 video, the app switcher). Review the
   result, then Apply.

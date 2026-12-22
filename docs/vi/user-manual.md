@@ -131,7 +131,7 @@ Click biểu tượng trên thanh menu để mở menu của controller:
 | **Hướng dẫn cài đặt…** | Mở lại [hướng dẫn](#khởi-động-lần-đầu) để quản lý quyền. |
 | **Ngôn ngữ** | Đổi ngôn ngữ của controller ngay lập tức, kể cả khi đang có phiên từ xa; server vẫn chạy. |
 | **Start** / **Stop** / **Restart** | Bật hoặc tắt server. Lần Start đầu tiên sẽ thiết lập mọi thứ. |
-| **Re-enter Password…** | Hiện khi mật khẩu đã lưu không còn dùng được (ví dụ sau khi bạn đổi mật khẩu). |
+| **Re-enter Password…** | Hiện khi mật khẩu đã lưu không còn dùng được (ví dụ sau khi bạn đổi mật khẩu). Nếu dùng file mật khẩu (`PASSWORD_FILE`), menu sẽ báo về file đó: sửa file xong, server tự đọc lại. |
 | **⬆︎ Đã có chillboizzRDP … — tải về…** | Hiện khi có bản phát hành chillboizzRDP mới hơn; mở trang tải về. Một mũi tên ↑ cũng hiện cạnh biểu tượng trên thanh menu. |
 | **Kiểm tra cập nhật ngay** | Kiểm tra ngay thay vì đợi lần kiểm tra hằng ngày. |
 | **Open Controller at Login** | Giữ biểu tượng trên thanh menu sau khi khởi động lại (bật mặc định). |
@@ -169,6 +169,8 @@ hiện cả bitrate video, tốc độ khung hình và độ trễ mạng.
 - **Report connection quality to the client**: cho client Windows hiện đúng chất lượng kết nối
   thay vì cảnh báo "Your network might be slow". Cứ để bật.
 - **Change Account Password…**: cập nhật mật khẩu đã lưu sau khi bạn đổi mật khẩu Mac.
+  Khi có `PASSWORD_FILE` trong `config.env`, server đọc mật khẩu từ file đó và mục này hiện đường dẫn
+  file thay cho nút bấm.
 - **Set Up Remote Desktop preset**: một click cho cấu hình không người trông điển hình (màn hình
   ảo, tắt màn hình thật của Mac khi đang kết nối, video H.264, bộ chuyển ứng dụng). Xem lại kết
   quả rồi Apply.

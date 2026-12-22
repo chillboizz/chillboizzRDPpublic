@@ -198,9 +198,29 @@ To check a download, compare its SHA-256 with the `.sha256` file next to it:
 
 ## Version history
 
-Your version is on the second line of the menu-bar menu ("Version 1.7.2"). To update, install the
+Your version is on the second line of the menu-bar menu ("Version 1.7.3"). To update, install the
 new app over the old one: your settings and password stay, and so do the macOS permissions if
 both were signed with the same certificate.
+
+### 1.7.3 (2026-12-22)
+
+Recommended if you connect with `mstsc` or set `PARK_VIRTUAL_DISPLAY=1`; optional otherwise. Based on
+upstream v0.19.3.
+
+- **Fixed:** with `PARK_VIRTUAL_DISPLAY=1` in config.env, turning a monitor on or off while nobody
+  was connected left the virtual display where it had been, sometimes right along another screen's
+  edge, until the server was restarted. It now goes back to its corner by itself a few seconds later.
+- **Fixed (likely):** `mstsc` dropping the session some time after its window moved between monitors
+  or was resized (a "protocol error").
+- **Fixed:** a setting given both in config.env and in *Extra flags* stopped the server from
+  starting. The last value now wins.
+- config.env is read the same way by the server and the controller: a note after a value
+  (`KEY=1  # note`) and Windows line endings work, and misspelled settings or values are reported in
+  `chillboizzrdp.log` at startup.
+- The controller follows `PASSWORD_FILE` and `USERNAME`: it says when the password in that file is
+  wrong instead of asking for the Keychain one.
+- After the session changes size, adaptive bitrate starts again at your configured rate instead of
+  a low one left over from before.
 
 ### 1.7.2 (2026-12-18)
 
