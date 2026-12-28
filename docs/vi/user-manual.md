@@ -222,6 +222,9 @@ client khác một desktop bình thường (xem [Cấu hình](configuration.md))
 - **H.264 video**: mượt hơn nhiều và nhẹ cho mạng hơn cách còn lại. Cứ để bật.
 - **Bitrate**: lượng dữ liệu video tối đa mỗi giây. Khi bật **Adaptive bitrate**, chillboizzrdp
   giảm nó khi mạng nghẽn và tăng lại khi thông; hãy để bật, nhất là qua VPN.
+- **Sharp text**: khi màn hình đứng yên, chillboizzrdp gửi lại chữ và các chi tiết giao diện ở dạng
+  không nén nên chúng hiện rõ nét thay vì hơi nhòe. Cứ để bật; mục này chạy với H.264 và phiên một
+  màn hình. (Khoá cấu hình `LOSSLESS_TEXT`.)
 - **HiDPI capture**: chỉ cho màn hình *thật* của Mac (không dùng màn hình ảo): gửi độ phân giải
   Retina đầy đủ.
 - **AAC audio**: nén âm thanh (ít dữ liệu hơn khoảng 11 lần), đổi lại trễ thêm ~40–50 ms.
@@ -352,7 +355,10 @@ Ghi chú:
 - **Smart card**: macOS chỉ nạp handler khi một thiết bị USB cụ thể được cắm vào, nên Mac không
   người trông cần để sẵn một thiết bị như vậy. Xem [Chuyển hướng smart card](smart-card-redirection.md).
 - **USB**: thử nghiệm; thiết bị lưu trữ và tay cầm chơi game hoạt động. Với webcam, hãy dùng tuỳ
-  chọn camera ở trên. Chi tiết trong Features.
+  chọn camera ở trên: với mstsc, webcam chuyển tiếp dưới dạng thiết bị USB (mục *Other supported
+  RemoteFX USB devices*) chỉ hiện hình xám, vì mstsc từ chối các yêu cầu USB của camera. Hãy bỏ chọn
+  ở đó và chọn webcam trong *Video capture devices*; nó sẽ hiện là "chillboizzrdp Camera". Chi tiết
+  trong Features.
 
 ## Bàn phím và phím tắt
 

@@ -200,9 +200,37 @@ có cập nhật hay không.
 
 ## Lịch sử phiên bản
 
-Phiên bản bạn đang dùng nằm ở dòng thứ hai của menu trên thanh menu ("Phiên bản 1.7.3"). Để cập
+Phiên bản bạn đang dùng nằm ở dòng thứ hai của menu trên thanh menu ("Phiên bản 1.7.5"). Để cập
 nhật, cài app mới đè lên app cũ: thiết lập và mật khẩu được giữ nguyên, và quyền macOS cũng vậy nếu
 hai bản được ký bằng cùng một chứng chỉ.
+
+### 1.7.5 (2026-12-28)
+
+Nên cập nhật nếu server của bạn chạy liên tục nhiều ngày, hoặc nếu bạn dùng microphone từ `mstsc` trên
+Windows 11; còn lại thì tuỳ chọn. Dựa trên upstream v0.19.6.
+
+- **Sửa lỗi:** server giữ lại một ít bộ nhớ sau mỗi lần gõ phím, bấm và di chuột mà không trả lại. Dùng
+  nhiều ngày thì lên tới hàng trăm MB.
+- **Sửa lỗi:** tiếng microphone từ `mstsc` trên Windows 11 bị nhanh và ngắt quãng. Nay server dùng
+  stereo khi client hỗ trợ, tốn băng thông khoảng gấp đôi (khoảng 1,4 Mbit/s).
+- **Sửa lỗi:** trên Mac đã bật lâu ngày, khi kết nối có thể thấy màn hình đen tới 17 giây.
+- Hình đầu tiên hiện sớm hơn sau khi đăng nhập, rõ nhất trên đường truyền chậm.
+- Camera được chuyển hướng ghi log mỗi phút một lần thay vì mỗi giây.
+
+### 1.7.4 (2026-12-23)
+
+Bản vá bảo mật. Nên cập nhật nếu Mac của bạn có tài khoản của người khác, hoặc nếu bạn hay dán file
+lớn từ client; còn lại thì tuỳ chọn. Dựa trên upstream v0.19.4.
+
+- **Bảo mật:** khi bạn lưu mật khẩu Mac trong ứng dụng điều khiển, tài khoản khác trên cùng máy có thể
+  đọc được mật khẩu trong khoảnh khắc đó. Nay không còn đọc được, và ứng dụng kiểm tra lại là mật khẩu
+  đã được lưu. Nếu Mac có tài khoản của người khác và bạn từng lưu mật khẩu bằng bản cũ, hãy cân nhắc
+  đổi mật khẩu Mac.
+- **Bảo mật:** khi bật chuyển hướng ổ đĩa (mặc định tắt), tài khoản khác trên cùng máy có thể mở ổ đĩa
+  của client trong vài giây đầu của kết nối. Cả hai lỗi đều không khai thác được qua mạng.
+- **Sửa lỗi:** đang dán file từ client sang Mac mà copy thứ khác trên client thì việc dán bị hỏng. Nay
+  file vẫn được dán xong.
+- *Đa phương tiện → Chữ sắc nét* trong cửa sổ cài đặt bật hoặc tắt phần làm nét chữ (`LOSSLESS_TEXT`; mặc định bật).
 
 ### 1.7.3 (2026-12-22)
 

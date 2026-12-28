@@ -198,9 +198,39 @@ To check a download, compare its SHA-256 with the `.sha256` file next to it:
 
 ## Version history
 
-Your version is on the second line of the menu-bar menu ("Version 1.7.3"). To update, install the
+Your version is on the second line of the menu-bar menu ("Version 1.7.5"). To update, install the
 new app over the old one: your settings and password stay, and so do the macOS permissions if
 both were signed with the same certificate.
+
+### 1.7.5 (2026-12-28)
+
+Recommended if your server runs for days at a time, or if you use the microphone from `mstsc` on
+Windows 11; optional otherwise. Based on upstream v0.19.6.
+
+- **Fixed:** the server kept a little memory for every key press, click and mouse move, and never gave
+  it back. Over days of use that grew to hundreds of MB.
+- **Fixed:** the microphone from `mstsc` on Windows 11 sounded fast and choppy. It now uses stereo when
+  the client offers it, which takes about twice the bandwidth (about 1.4 Mbit/s).
+- **Fixed:** on a Mac that had been up for a long time, connecting could show a black screen for up to
+  17 seconds.
+- The first picture comes sooner after you log in, most noticeably on a slow link.
+- A redirected camera writes to the log once a minute instead of every second.
+
+### 1.7.4 (2026-12-23)
+
+A security update. Recommended if other people have accounts on your Mac, or if you paste large files
+from the client; optional otherwise. Based on upstream v0.19.4.
+
+- **Security:** when you stored your Mac password in the controller, it was briefly readable by other
+  accounts on the same Mac. It no longer is, and the controller checks that the password was saved. If
+  other people have accounts on your Mac and you saved the password with an earlier version, consider
+  changing your Mac password.
+- **Security:** with drive redirection on (it's off by default), another account on the same Mac could
+  open the client's drive in the first seconds of a connection. Neither problem could be reached over
+  the network.
+- **Fixed:** copying something on the client while a file was being pasted onto the Mac made the paste
+  fail. The paste now finishes.
+- *Settings → Media → Sharp text* turns the extra-crisp text on or off (`LOSSLESS_TEXT`; on by default).
 
 ### 1.7.3 (2026-12-22)
 
