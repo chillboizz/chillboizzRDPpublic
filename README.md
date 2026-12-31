@@ -122,7 +122,7 @@ control the Windows PC, which isn't involved here.
 - A **sleeping** Mac doesn't accept connections. Keep it plugged in, and keep a MacBook's lid open.
 - After the Mac restarts, someone has to **sign in to it once** before you can connect remotely.
 - To let **only your Tailscale devices** connect: menu-bar icon → **Settings… → Advanced → Edit
-  config.env directly…**, add the line below at the end, save, then choose **Restart** in the menu:
+  config.env Directly…**, add the line below at the end, save, then choose **Restart** in the menu:
 
   ```
   ALLOW_FROM=100.64.0.0/10,fd7a:115c:a1e0::/48
@@ -198,9 +198,29 @@ To check a download, compare its SHA-256 with the `.sha256` file next to it:
 
 ## Version history
 
-Your version is on the second line of the menu-bar menu ("Version 1.7.5"). To update, install the
+Your version is on the second line of the menu-bar menu ("Version 1.7.6"). To update, install the
 new app over the old one: your settings and password stay, and so do the macOS permissions if
 both were signed with the same certificate.
+
+### 1.7.6 (2026-12-31)
+
+Recommended for everyone, above all if you use automatic unlock, smart cards or UDP. Based on
+upstream v1.0.1.
+
+- **Security:** automatic unlock now checks that the Mac is still locked before every key. Before, if
+  someone unlocked the Mac at the keyboard at that moment, your password could be typed into the app
+  in front.
+- **Security:** with UDP on, a device that hasn't signed in can no longer lower the picture quality of
+  your session or keep new clients off UDP.
+- **Security:** when macOS resets a redirected smart card, the card is now really reset, so it asks for
+  its PIN again. This needs the new smart-card driver: **Settings › Media › Update Smart-Card
+  Handler…**. The update keeps the USB trigger you chose.
+- **Change:** with lock on disconnect, a client whose network is gone is dropped after about 10 seconds,
+  so the Mac locks soon after instead of minutes later. A network outage longer than that now ends the
+  session; set `TCP_DROP_SECS` in `config.env` for a longer time, or `0` for the old behaviour.
+- **New:** the mouse's back and forward buttons work, and Print Screen arrives as F13.
+- **Fixed:** the selection of the Mac's screenshot tool (Cmd+Shift+5) can be moved and resized.
+- **Fixed:** H.264 can be turned off in Settings while video over UDP is on.
 
 ### 1.7.5 (2026-12-28)
 

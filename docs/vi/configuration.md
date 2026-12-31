@@ -9,7 +9,8 @@ xem ../../packaging/README.md.
 ## Tham chiếu đầy đủ các flag
 
 ```
---bind 0.0.0.0:3390       Listen address (3390 by default; 3389 needs root)
+--bind 0.0.0.0:3390       Listen address (CLI default 127.0.0.1:3390).
+                          Port 3389 works without root on macOS.
 --username NAME           Defaults to $USER
 --password PASS           Skip the interactive prompt (visible in `ps`)
 --password-file PATH      Read the password from a file (mode 600, owned by
@@ -482,7 +483,9 @@ trong `docs/known-quirks.md` để biết toàn bộ câu chuyện và lịch s�
 
 `--virtual-display --width W --height H` tạo một màn hình headless thông qua API riêng không được công bố `CGVirtualDisplay*` và phục vụ nó qua RDP thay vì mirror màn hình của Mac. Nó hoạt động như khi cắm thêm một màn hình ngoài — phiên remote có desktop riêng ở độ phân giải được yêu cầu, còn bạn vẫn dùng Mac tại chỗ như bình thường. Thêm `--make-primary` để màn hình ảo có menu bar, nhờ đó cửa sổ ứng dụng mới sẽ mở ở đó.
 
-Để headless *hoàn toàn* khi có client kết nối, hãy chọn một trong hai:
+Để headless *hoàn toàn* khi có client kết nối, hãy chọn một. Trong `config.env`, key tương ứng là
+`PRIMARY_MODE` (`none`, `detach`, `capture` hoặc `shield`); key cũ `CAPTURE_PRIMARY=1` vẫn được đọc như
+`capture` khi `PRIMARY_MODE` chưa đặt hoặc là `none`.
 
 - **`--detach-primary`** — tắt đèn nền trên mọi màn hình tích hợp / màn hình ngoài qua `CGSConfigureDisplayEnabled`. Gọn gàng nhất về mặt hình ảnh. Trên một số phiên bản macOS / màn hình, transaction tắt màn hình báo thành công nhưng panel vẫn hiển thị desktop; nếu gặp trường hợp đó, chuyển sang:
 - **`--capture-primary`** — chiếm `CGDisplayCapture` độc quyền trên mọi màn hình vật lý và ép gamma LUT ánh xạ mọi giá trị đầu vào thành màu đen. Đèn nền vẫn sáng nhưng panel hiển thị màu đen hoàn toàn. Hoạt động ở mọi nơi cho phép capture; chỉ dùng các symbol CG công khai.

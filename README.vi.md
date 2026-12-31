@@ -200,9 +200,28 @@ có cập nhật hay không.
 
 ## Lịch sử phiên bản
 
-Phiên bản bạn đang dùng nằm ở dòng thứ hai của menu trên thanh menu ("Phiên bản 1.7.5"). Để cập
+Phiên bản bạn đang dùng nằm ở dòng thứ hai của menu trên thanh menu ("Phiên bản 1.7.6"). Để cập
 nhật, cài app mới đè lên app cũ: thiết lập và mật khẩu được giữ nguyên, và quyền macOS cũng vậy nếu
 hai bản được ký bằng cùng một chứng chỉ.
+
+### 1.7.6 (2026-12-31)
+
+Mọi người nên cập nhật, nhất là nếu bạn dùng tự mở khóa khi kết nối lại, smart card hoặc UDP. Dựa trên
+upstream v1.0.1.
+
+- **Bảo mật:** tự mở khóa giờ kiểm tra Mac còn khóa hay không trước từng phím. Trước đây, nếu đúng lúc đó
+  có người mở khóa ngay tại máy, mật khẩu của bạn có thể bị gõ vào ứng dụng đang mở.
+- **Bảo mật:** khi bật UDP, thiết bị chưa đăng nhập không còn làm giảm được chất lượng hình của phiên
+  đang chạy hay chặn client mới dùng UDP.
+- **Bảo mật:** khi macOS reset smart card được chuyển hướng, thẻ được reset thật nên sẽ hỏi lại mã PIN.
+  Cần driver smart card mới: **Settings › Media › Update Smart-Card Handler…**. Bản cập nhật giữ nguyên
+  thiết bị USB kích hoạt bạn đã chọn.
+- **Thay đổi:** khi bật khóa lúc ngắt kết nối, client bị mất mạng sẽ được ngắt sau khoảng 10 giây, nên
+  Mac khóa sớm thay vì sau nhiều phút. Mất mạng lâu hơn mức đó thì phiên sẽ kết thúc; đặt
+  `TCP_DROP_SECS` trong `config.env` để chờ lâu hơn, hoặc `0` để giữ như cũ.
+- **Mới:** nút back và forward của chuột đã hoạt động, và Print Screen được gửi thành F13.
+- **Sửa lỗi:** đã di chuyển và đổi kích thước được vùng chọn của công cụ chụp màn hình (Cmd+Shift+5).
+- **Sửa lỗi:** tắt được H.264 trong Settings khi đang bật video qua UDP.
 
 ### 1.7.5 (2026-12-28)
 

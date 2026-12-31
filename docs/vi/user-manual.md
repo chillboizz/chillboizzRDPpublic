@@ -171,7 +171,7 @@ hiện cả bitrate video, tốc độ khung hình và độ trễ mạng.
 - **Change Account Password…**: cập nhật mật khẩu đã lưu sau khi bạn đổi mật khẩu Mac.
   Khi có `PASSWORD_FILE` trong `config.env`, server đọc mật khẩu từ file đó và mục này hiện đường dẫn
   file thay cho nút bấm.
-- **Set Up Remote Desktop preset**: một click cho cấu hình không người trông điển hình (màn hình
+- **Set Up Remote Desktop Preset**: một click cho cấu hình không người trông điển hình (màn hình
   ảo, tắt màn hình thật của Mac khi đang kết nối, video H.264, bộ chuyển ứng dụng). Xem lại kết
   quả rồi Apply.
 
@@ -250,14 +250,15 @@ client khác một desktop bình thường (xem [Cấu hình](configuration.md))
   chưa, và chỉ báo khi có. Bỏ tích để tắt; có hiệu lực ngay, không cần **Apply**.
 - **UDP multitransport**: cho mstsc trong cùng mạng dùng kết nối UDP cho âm thanh, chịu tải tốt
   hơn khi đường truyền bận. *Move video onto UDP* còn thử nghiệm. Đường truyền chậm (VPN) tự động
-  ở lại TCP, và các client khác bỏ qua tuỳ chọn này.
+  ở lại TCP, và các client khác bỏ qua tuỳ chọn này. Bật *Move video onto UDP*
+  sẽ bật luôn H.264. Tắt H.264 thì cũng tắt phần chuyển video, còn UDP đang bật thì giữ nguyên.
 - **Live statistics endpoint**: hiện số liệu video trực tiếp trong [Status](#status).
 - **Accept connections from a local relay**: dành cho tunnel hoặc reverse proxy chạy trên Mac này.
   Nó chuyển kết nối qua một socket riêng và báo cho chillboizzrdp địa chỉ thật của từng client, nên
   giới hạn đăng nhập và nhật ký audit thấy đúng client thay vì chính Mac. Cứ để tắt, trừ khi hướng dẫn
   của relay yêu cầu. Cách thiết lập, kèm ví dụ HAProxy: Relay socket cục bộ
   (tiếng Anh).
-- **Extra flags**, **Edit config.env directly…**, **Open Logs**: cho các thiết lập không có trong
+- **Extra flags**, **Edit config.env Directly…**, **Open Logs**: cho các thiết lập không có trong
   cửa sổ, và để khắc phục sự cố (xem [Cấu hình](configuration.md) cho mọi tuỳ chọn).
 - **Quyền** (Permissions): trạng thái quyền Ghi màn hình và Trợ năng do server báo. **Làm mới
   trạng thái** kiểm tra lại mà không hỏi quyền. **Hướng dẫn cài đặt…** mở
@@ -270,7 +271,7 @@ on*, bật *Move windows to the remote session* và *Make the remote display the
 cửa sổ, Dock và thanh menu khi dùng từ xa; khi rời đi, mọi thứ quay về màn hình Mac.
 
 **Mac không người trông (ví dụ một chiếc Mac mini để trong tủ).** Dùng **Set Up Remote Desktop
-preset** trong Connection, hoặc: bật *Headless virtual display* và chọn *Blank (lockable)*. Bật
+Preset** trong Connection, hoặc: bật *Headless virtual display* và chọn *Blank (lockable)*. Bật
 *Lock while away* nếu có người có thể tiếp cận Mac trực tiếp. Hãy cắm điện, và mở nắp nếu là
 laptop: Mac đang ngủ sẽ không trả lời kết nối, và macOS không giữ máy thức khi chạy pin hoặc gập
 nắp (xem [Khắc phục sự cố](#khắc-phục-sự-cố)).
@@ -334,7 +335,7 @@ trước khi kết nối. Trong mstsc là **Show Options › Local Resources**; 
 | **Ổ đĩa** | Drive redirection | Drives (chọn ổ nào) | một volume trong Finder, đọc-ghi |
 | **Microphone** | Microphone redirection + **Install chillboizzrdp Microphone…** một lần | Record from this computer | "chillboizzrdp Microphone" trong FaceTime, Zoom… |
 | **Webcam** | Camera redirection + **Enable chillboizzrdp Camera…** một lần | Video capture devices | "chillboizzrdp Camera" trong FaceTime, Photo Booth, Zoom… |
-| **Smart card** | Smart-card redirection + **Install smart-card handler…** một lần | Smart cards | các ứng dụng Mac hỗ trợ smart card dùng được |
+| **Smart card** | Smart-card redirection + **Install Smart-Card Handler…** một lần | Smart cards | các ứng dụng Mac hỗ trợ smart card dùng được |
 | **Thiết bị USB** | trong config.env (thử nghiệm) | USB devices (mstsc cần một thiết lập Group Policy) | thiết bị xuất hiện trên Mac |
 
 Ghi chú:
